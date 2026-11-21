@@ -1,0 +1,1 @@
+export { LabelHero } from "./LabelHero";
