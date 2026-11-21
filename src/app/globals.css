@@ -1,0 +1,36 @@
+/* src/app/globals.css */
+
+@layer antd, body, base, components, utilities;
+
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #f4b339;
+  --color-brand-hover: #e09f26;
+  --color-brand-active: #c88918;
+  --color-brand-light: #fbe09e;
+  --color-brand-dark: #634306;
+
+  --color-bg-main: #000000;
+  --color-bg-surface: #0a0a0a;
+  --color-bg-card: #121212;
+
+  --color-border-subtle: #1f1f1f;
+  --color-border-hover: #2e2e2e;
+}
+
+/* Дефолтный надежный Inter на весь сайт */
+body,
+body * {
+  font-family: var(--font-inter), sans-serif;
+}
+
+body {
+  background-color: var(--color-bg-main);
+  color: #ffffff;
+}
+
+/* Класс для вызова Unbounded там, где он реально нужен */
+.font-unbounded {
+  font-family: var(--font-unbounded), sans-serif !important;
+}
