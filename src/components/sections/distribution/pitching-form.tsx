@@ -4,12 +4,28 @@ import { ArrowUpRight } from "lucide-react";
 import React, { useState } from "react";
 
 import { SquareButton } from "@/components/ui/square-button";
+import { submissionsService } from "@/services/submissions.service";
+
+import type { PitchingFormValues } from "@/types/distribution";
 
 export const PitchingForm: React.FC = () => {
   const [submitted, setSubmitted] = useState<boolean>(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement>
+  ): Promise<void> => {
     e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const values: PitchingFormValues = {
+      artistAlias: String(formData.get("artistAlias") ?? ""),
+      releaseTitle: String(formData.get("releaseTitle") ?? ""),
+      genre: String(formData.get("genre") ?? ""),
+      aboutArtist: String(formData.get("aboutArtist") ?? ""),
+      streamingStats: String(formData.get("streamingStats") ?? ""),
+    };
+
+    await submissionsService.createPitchingSubmission(values);
     setSubmitted(true);
   };
 
@@ -59,6 +75,7 @@ export const PitchingForm: React.FC = () => {
               </label>
               <input
                 type="text"
+                name="artistAlias"
                 required
                 placeholder="Имя артиста"
                 className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
@@ -71,6 +88,7 @@ export const PitchingForm: React.FC = () => {
               </label>
               <input
                 type="text"
+                name="releaseTitle"
                 required
                 placeholder="Название трека"
                 className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
@@ -83,6 +101,7 @@ export const PitchingForm: React.FC = () => {
               </label>
               <input
                 type="text"
+                name="genre"
                 required
                 placeholder="Жанр"
                 className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
@@ -95,6 +114,7 @@ export const PitchingForm: React.FC = () => {
               Об артисте (команда, продюсеры) *
             </label>
             <textarea
+              name="aboutArtist"
               rows={3}
               required
               placeholder="История создания трека, соавторы, ключевая концепция..."
@@ -107,6 +127,7 @@ export const PitchingForm: React.FC = () => {
               Статистика прослушиваний и стримов
             </label>
             <textarea
+              name="streamingStats"
               rows={3}
               placeholder="Слушатели в месяц, охваты, плейлисты, план продвижения..."
               className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none resize-none"

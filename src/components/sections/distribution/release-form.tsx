@@ -4,8 +4,40 @@ import { ArrowUpRight, Upload, Plus, Trash2, AlertCircle, Check, Info } from "lu
 import React, { useState, useMemo } from "react";
 
 import { SquareButton } from "@/components/ui/square-button";
+import { submissionsService } from "@/services/submissions.service";
 
-import type { ReleaseType } from "@/types/distribution";
+import type {
+  DistributionPlan,
+  ReleaseFormValues,
+  ReleaseType,
+  ReleaseVersion,
+} from "@/types/distribution";
+
+const RELEASE_VERSIONS: ReleaseVersion[] = [
+  "Original",
+  "Live",
+  "Cover",
+  "Remix",
+  "Instrumental",
+];
+
+const DISTRIBUTION_PLANS: DistributionPlan[] = [
+  "Базовая",
+  "Расширенная",
+  "Профессиональная",
+];
+
+function parseReleaseVersion(value: string): ReleaseVersion {
+  return RELEASE_VERSIONS.find((version) => version === value) ?? "Original";
+}
+
+function parseDistributionPlan(value: string): DistributionPlan {
+  return DISTRIBUTION_PLANS.find((plan) => plan === value) ?? "Базовая";
+}
+
+function getFormValue(formData: FormData, fieldName: string): string {
+  return String(formData.get(fieldName) ?? "");
+}
 
 export const ReleaseForm: React.FC = () => {
   const [releaseType, setReleaseType] = useState<ReleaseType>("Single");
@@ -56,8 +88,42 @@ export const ReleaseForm: React.FC = () => {
     setDocFile(e.target.files?.[0] ?? null);
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement>
+  ): Promise<void> => {
     e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const releasePayload: ReleaseFormValues = {
+      email: getFormValue(formData, "email"),
+      phone: getFormValue(formData, "phone"),
+      artistName: getFormValue(formData, "artistName"),
+      releaseTitle: getFormValue(formData, "releaseTitle"),
+      titleNotes: getFormValue(formData, "titleNotes") || undefined,
+      genre: getFormValue(formData, "genre"),
+      version: parseReleaseVersion(getFormValue(formData, "version")),
+      distributionType: parseDistributionPlan(
+        getFormValue(formData, "distributionType")
+      ),
+      releaseType,
+      tracks:
+        releaseType === "Single"
+          ? []
+          : tracks.filter((track) => track.trim() !== ""),
+      trackUrl: getFormValue(formData, "trackUrl"),
+      releaseDate,
+      creationDate: getFormValue(formData, "creationDate") || undefined,
+      musicAuthor: getFormValue(formData, "musicAuthor"),
+      lyricsAuthor: getFormValue(formData, "lyricsAuthor"),
+      tiktokTimestamp: getFormValue(formData, "tiktokTimestamp") || undefined,
+      ringtoneTimestamp:
+        getFormValue(formData, "ringtoneTimestamp") || undefined,
+      hasExplicitLyrics: formData.get("hasExplicitLyrics") === "on",
+      coverFileName: coverFile?.name,
+      docFileName: docFile?.name,
+    };
+
+    await submissionsService.createReleaseSubmission(releasePayload);
     setSubmitted(true);
   };
 
@@ -131,6 +197,7 @@ export const ReleaseForm: React.FC = () => {
                 <input
                   type="email"
                   required
+                  name="email"
                   placeholder="artist@example.com"
                   className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
                 />
@@ -143,6 +210,7 @@ export const ReleaseForm: React.FC = () => {
                 <input
                   type="tel"
                   required
+                  name="phone"
                   placeholder="+7 (___) ___-__-__"
                   className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
                 />
@@ -155,6 +223,7 @@ export const ReleaseForm: React.FC = () => {
                 <input
                   type="text"
                   required
+                  name="artistName"
                   placeholder="Как указано на витринах"
                   className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
                 />
@@ -167,6 +236,7 @@ export const ReleaseForm: React.FC = () => {
                 <input
                   type="text"
                   required
+                  name="releaseTitle"
                   placeholder="Оригинальное название"
                   className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
                 />
@@ -178,6 +248,7 @@ export const ReleaseForm: React.FC = () => {
                 </label>
                 <input
                   type="text"
+                  name="titleNotes"
                   placeholder="(feat/prod.)"
                   className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
                 />
@@ -190,6 +261,7 @@ export const ReleaseForm: React.FC = () => {
                 <input
                   type="text"
                   required
+                  name="genre"
                   placeholder="Поп / Реп / Рок и тд."
                   className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
                 />
@@ -199,7 +271,7 @@ export const ReleaseForm: React.FC = () => {
                 <label className="block text-xs uppercase tracking-wider text-neutral-500 mb-1">
                   Версия трека
                 </label>
-                <select className="w-full bg-transparent text-white text-sm focus:outline-none cursor-pointer [&>option]:bg-bg-surface [&>option]:text-white">
+                <select name="version" className="w-full bg-transparent text-white text-sm focus:outline-none cursor-pointer [&>option]:bg-bg-surface [&>option]:text-white">
                   <option value="Original">Original</option>
                   <option value="Live">Live</option>
                   <option value="Cover">Cover</option>
@@ -212,7 +284,7 @@ export const ReleaseForm: React.FC = () => {
                 <label className="block text-xs uppercase tracking-wider text-neutral-500 mb-1">
                   Тип дистрибьюции
                 </label>
-                <select className="w-full bg-transparent text-white text-sm focus:outline-none cursor-pointer [&>option]:bg-bg-surface [&>option]:text-white">
+                <select name="distributionType" className="w-full bg-transparent text-white text-sm focus:outline-none cursor-pointer [&>option]:bg-bg-surface [&>option]:text-white">
                   <option value="Базовая">Базовая</option>
                   <option value="Расширенная">Расширенная</option>
                   <option value="Профессиональная">Профессиональная</option>
@@ -326,6 +398,7 @@ export const ReleaseForm: React.FC = () => {
               <input
                 type="url"
                 required
+                name="trackUrl"
                 placeholder="https://disk.yandex.ru/..."
                 className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
               />
@@ -408,6 +481,7 @@ export const ReleaseForm: React.FC = () => {
                 </label>
                 <input
                   type="date"
+                  name="creationDate"
                   className="w-full bg-transparent text-white text-sm focus:outline-none scheme-dark"
                 />
               </div>
@@ -426,6 +500,7 @@ export const ReleaseForm: React.FC = () => {
                 </div>
                 <input
                   type="date"
+                  name="releaseDate"
                   required
                   value={releaseDate}
                   onChange={handleReleaseDateChange}
@@ -442,6 +517,7 @@ export const ReleaseForm: React.FC = () => {
                 </span>
                 <input
                   type="text"
+                  name="musicAuthor"
                   required
                   className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
                 />
@@ -456,6 +532,7 @@ export const ReleaseForm: React.FC = () => {
                 </span>
                 <input
                   type="text"
+                  name="lyricsAuthor"
                   required
                   className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
                 />
@@ -482,6 +559,7 @@ export const ReleaseForm: React.FC = () => {
                 </label>
                 <input
                   type="text"
+                  name="tiktokTimestamp"
                   placeholder="0:45 - 1:15"
                   className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
                 />
@@ -493,6 +571,7 @@ export const ReleaseForm: React.FC = () => {
                 </label>
                 <input
                   type="text"
+                  name="ringtoneTimestamp"
                   placeholder="0:00 - 0:30"
                   className="w-full bg-transparent text-white placeholder-neutral-700 text-sm focus:outline-none"
                 />
@@ -503,6 +582,7 @@ export const ReleaseForm: React.FC = () => {
               <label className="flex items-center gap-3 cursor-pointer group">
                 <input
                   type="checkbox"
+                  name="hasExplicitLyrics"
                   className="w-4 h-4 bg-transparent border border-border-subtle accent-brand rounded-none cursor-pointer"
                 />
                 <span className="text-xs text-neutral-400 group-hover:text-white transition-colors">

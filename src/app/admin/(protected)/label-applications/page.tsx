@@ -3,8 +3,7 @@
 import { Card, Space, Table, Typography } from "antd";
 import Link from "next/link";
 
-
-import { labelApplications } from "@data/admin-submissions";
+import { submissionsService } from "@/services/submissions.service";
 
 import type { LabelApplication } from "@/types/label";
 import type { ColumnsType } from "antd/es/table";
@@ -25,6 +24,8 @@ const columns: ColumnsType<LabelApplication> = [
 ];
 
 export default function LabelApplicationsPage() {
+  const labelApplications = submissionsService.getLabelApplications();
+
   return (
     <Space direction="vertical" size={20} style={{ width: "100%" }}>
       <div className="admin-page-title">

@@ -3,7 +3,9 @@
 import { ArrowUpRight } from "lucide-react";
 import React, { useState } from "react";
 
+import { submissionsService } from "@/services/submissions.service";
 import { SectionHeader } from "@components/ui/section-header";
+
 
 import type { ContactFormValues } from "@/types/submission";
 
@@ -14,9 +16,11 @@ export const Contacts: React.FC = () => {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement>
+  ): Promise<void> => {
     e.preventDefault();
-    console.log("Заявка:", formData);
+    await submissionsService.createGeneralSubmission(formData);
   };
 
   return (

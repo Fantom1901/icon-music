@@ -3,11 +3,7 @@
 import { Card, Col, Row, Space, Typography } from "antd";
 import Link from "next/link";
 
-import {
-  demoSubmissions,
-  generalSubmissions,
-  labelApplications,
-} from "@data/admin-submissions";
+import { submissionsService } from "@/services/submissions.service";
 
 interface AdminOverviewSection {
   title: string;
@@ -16,28 +12,28 @@ interface AdminOverviewSection {
   description: string;
 }
 
-const sections: AdminOverviewSection[] = [
-  {
-    title: "Демо-заявки",
-    href: "/admin/demos",
-    count: demoSubmissions.length,
-    description: "Имя, телефон и прикреплённые демо",
-  },
-  {
-    title: "Общие заявки",
-    href: "/admin/requests",
-    count: generalSubmissions.length,
-    description: "Сообщения из формы в футере",
-  },
-  {
-    title: "Заявки на лейбл",
-    href: "/admin/label-applications",
-    count: labelApplications.length,
-    description: "Профили артистов и материалы проекта",
-  },
-];
-
 export default function AdminOverviewPage() {
+  const sections: AdminOverviewSection[] = [
+    {
+      title: "Демо-заявки",
+      href: "/admin/demos",
+      count: submissionsService.getDemoSubmissions().length,
+      description: "Имя, телефон и прикреплённые демо",
+    },
+    {
+      title: "Общие заявки",
+      href: "/admin/requests",
+      count: submissionsService.getGeneralSubmissions().length,
+      description: "Сообщения из формы в футере",
+    },
+    {
+      title: "Заявки на лейбл",
+      href: "/admin/label-applications",
+      count: submissionsService.getLabelApplications().length,
+      description: "Профили артистов и материалы проекта",
+    },
+  ];
+
   return (
     <Space direction="vertical" size={24} style={{ width: "100%" }}>
       <div className="admin-page-title">

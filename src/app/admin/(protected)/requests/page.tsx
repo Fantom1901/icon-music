@@ -2,7 +2,7 @@
 
 import { Card, Space, Table, Typography } from "antd";
 
-import { generalSubmissions } from "@data/admin-submissions";
+import { submissionsService } from "@/services/submissions.service";
 
 import type { GeneralSubmission } from "@/types/submission";
 import type { ColumnsType } from "antd/es/table";
@@ -21,6 +21,8 @@ const columns: ColumnsType<GeneralSubmission> = [
 ];
 
 export default function GeneralRequestsPage() {
+  const generalSubmissions = submissionsService.getGeneralSubmissions();
+
   return (
     <Space direction="vertical" size={20} style={{ width: "100%" }}>
       <div className="admin-page-title">

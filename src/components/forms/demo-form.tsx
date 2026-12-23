@@ -3,6 +3,8 @@
 import { Upload, Music, ArrowRight } from "lucide-react";
 import React, { useState, useRef } from "react";
 
+import { submissionsService } from "@/services/submissions.service";
+
 interface DemoFormProps {
   onSuccess?: () => void;
 }
@@ -28,11 +30,16 @@ export const DemoForm: React.FC<DemoFormProps> = ({ onSuccess }) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Имитация отправки данных
-    setTimeout((): void => {
+    try {
+      await submissionsService.createDemoSubmission({
+        name,
+        phone,
+        demos: file ? [{ name: file.name }] : [],
+      });
+    } finally {
       setIsSubmitting(false);
       if (onSuccess) onSuccess();
-    }, 1000);
+    }
   };
 
   return (

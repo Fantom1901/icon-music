@@ -3,8 +3,7 @@
 import { Card, Space, Table, Tag, Typography } from "antd";
 import Link from "next/link";
 
-
-import { demoSubmissions } from "@data/admin-submissions";
+import { submissionsService } from "@/services/submissions.service";
 
 import type { DemoSubmission } from "@/types/demo";
 import type { ColumnsType } from "antd/es/table";
@@ -33,6 +32,8 @@ const columns: ColumnsType<DemoSubmission> = [
 ];
 
 export default function DemoSubmissionsPage() {
+  const demoSubmissions = submissionsService.getDemoSubmissions();
+
   return (
     <Space direction="vertical" size={20} style={{ width: "100%" }}>
       <div className="admin-page-title">
