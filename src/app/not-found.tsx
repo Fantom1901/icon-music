@@ -1,6 +1,10 @@
 // src/app/not-found.tsx
 import Link from "next/link";
 
+// globals.css больше не подключён в корневом layout (чтобы Tailwind не ломал
+// AntD в /admin), поэтому для 404 подключаем его локально.
+import "./globals.css";
+
 export default function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-black text-white px-4 text-center">
