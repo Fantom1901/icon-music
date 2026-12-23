@@ -1,3 +1,5 @@
+import type { DemoFile } from "@/types/demo";
+
 export type DistributionTab = "release" | "pitching";
 
 export type ReleaseType = "Single" | "EP" | "Album" | "Mixtape";
@@ -35,6 +37,8 @@ export interface ReleaseFormValues {
   hasExplicitLyrics: boolean;
   coverFileName?: string;
   docFileName?: string;
+  coverFile?: DemoFile;
+  docFile?: DemoFile;
 }
 
 export interface PitchingFormValues {

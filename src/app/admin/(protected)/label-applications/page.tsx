@@ -1,49 +1,49 @@
 "use client";
 
-import { Card, Space, Table, Typography } from "antd";
-import Link from "next/link";
+import { DateField, List, ShowButton, useTable } from "@refinedev/antd";
+import { Table } from "antd";
 
-import { submissionsService } from "@/services/submissions.service";
+import { SubmissionStatusSelect } from "@components/admin/submission-status-select";
+import type { LabelApplicationRecord } from "@/types/admin";
 
-import type { LabelApplication } from "@/types/label";
-import type { ColumnsType } from "antd/es/table";
-
-const columns: ColumnsType<LabelApplication> = [
-  { title: "Артист / проект", dataIndex: "artistName", key: "artistName" },
-  { title: "Откуда", dataIndex: "location", key: "location" },
-  { title: "Телефон", dataIndex: "phone", key: "phone" },
-  { title: "Email", dataIndex: "email", key: "email" },
-  { title: "Дата", dataIndex: "submittedAt", key: "submittedAt" },
-  {
-    title: "",
-    key: "action",
-    render: (_, record) => (
-      <Link href={`/admin/label-applications/${record.id}`}>Открыть</Link>
-    ),
-  },
-];
-
-export default function LabelApplicationsPage() {
-  const labelApplications = submissionsService.getLabelApplications();
+export default function LabelApplicationsList() {
+  const { tableProps } = useTable<LabelApplicationRecord>({
+    resource: "label-applications",
+    syncWithLocation: true,
+  });
 
   return (
-    <Space direction="vertical" size={20} style={{ width: "100%" }}>
-      <div className="admin-page-title">
-        <Typography.Title level={2}>Заявки на лейбл</Typography.Title>
-        <Typography.Text type="secondary">
-          Информация об артисте, проектах, музыке и условиях сотрудничества.
-          Данные демонстрационные.
-        </Typography.Text>
-      </div>
-      <Card>
-        <Table
-          rowKey="id"
-          columns={columns}
-          dataSource={labelApplications}
-          pagination={{ pageSize: 10 }}
-          scroll={{ x: 850 }}
+    <List title="Заявки на лейбл">
+      <Table {...tableProps} rowKey="id" scroll={{ x: 900 }}>
+        <Table.Column dataIndex="artistName" title="Артист / проект" />
+        <Table.Column dataIndex="location" title="Откуда" />
+        <Table.Column dataIndex="phone" title="Телефон" />
+        <Table.Column dataIndex="email" title="Email" />
+        <Table.Column
+          dataIndex="submittedAt"
+          title="Дата"
+          render={(value) => (
+            <DateField value={value} format="DD.MM.YYYY HH:mm" />
+          )}
         />
-      </Card>
-    </Space>
+        <Table.Column
+          dataIndex="status"
+          title="Статус"
+          render={(value, record) => (
+            <SubmissionStatusSelect
+              resource="label-applications"
+              id={String(record.id)}
+              value={value}
+            />
+          )}
+        />
+        <Table.Column
+          title=""
+          render={(_, record) => (
+            <ShowButton size="small" recordItemId={record.id} />
+          )}
+        />
+      </Table>
+    </List>
   );
 }

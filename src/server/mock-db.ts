@@ -73,6 +73,8 @@ const seed: Store = {
         musicAuthor: "Yasan",
         lyricsAuthor: "Yasan",
         hasExplicitLyrics: false,
+        coverFile: { name: "cover.jpg", url: "/uploads/cover.jpg" },
+        docFile: { name: "release.pdf", url: "/uploads/release.pdf" },
       },
     },
   ],
