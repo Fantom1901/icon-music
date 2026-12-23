@@ -5,8 +5,9 @@ import { motion, type Variants } from "framer-motion";
 import { Mic, Waves, KeyboardMusic, Disc3 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ServiceCard } from "@/components/sections/services/ServiceCard";
+import type { BusinessService } from "@/types/business";
 
-const BUSINESS_SERVICES_DATA = [
+const BUSINESS_SERVICES_DATA: BusinessService[] = [
   {
     id: "01",
     title: "Озвучка роликов и автоответчиков",

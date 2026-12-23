@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion, type Variants } from "framer-motion";
 import { SectionHeader } from "@/components/ui/section-header";
 import { TrackItem } from "./TrackItem";
-import type { Track } from "./types";
+import type { Track } from "@/types/portfolio";
 
 const TRACKS_DATA: Track[] = [
   {

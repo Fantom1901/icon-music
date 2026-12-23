@@ -3,16 +3,16 @@
 import React, { useState } from "react";
 import { SectionHeader } from "@components/ui/section-header";
 import { ArrowUpRight } from "lucide-react";
-
+import type { ContactFormValues } from "@/types/submission";
 
 export const Contacts: React.FC = () => {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<ContactFormValues>({
     name: "",
     contact: "",
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
     console.log("Заявка:", formData);
   };

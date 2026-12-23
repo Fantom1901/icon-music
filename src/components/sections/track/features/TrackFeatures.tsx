@@ -4,7 +4,13 @@ import React from "react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Card } from "@/components/ui/card";
 
-const FEATURES = [
+interface TrackFeature {
+  number: string;
+  title: string;
+  description: string;
+}
+
+const FEATURES: TrackFeature[] = [
   {
     number: "01",
     title: "Уникальность",

@@ -8,7 +8,14 @@ import {
   labelApplications,
 } from "@data/admin-submissions";
 
-const sections = [
+interface AdminOverviewSection {
+  title: string;
+  href: string;
+  count: number;
+  description: string;
+}
+
+const sections: AdminOverviewSection[] = [
   {
     title: "Демо-заявки",
     href: "/admin/demos",

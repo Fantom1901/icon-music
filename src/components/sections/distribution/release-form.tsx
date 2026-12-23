@@ -3,38 +3,58 @@
 import React, { useState, useMemo } from "react";
 import { ArrowUpRight, Upload, Plus, Trash2, AlertCircle, Check, Info } from "lucide-react";
 import { SquareButton } from "@/components/ui/square-button";
+import type { ReleaseType } from "@/types/distribution";
 
 export const ReleaseForm: React.FC = () => {
-  const [releaseType, setReleaseType] = useState<"Single" | "EP" | "Album" | "Mixtape">("Single");
-  const [releaseDate, setReleaseDate] = useState("");
+  const [releaseType, setReleaseType] = useState<ReleaseType>("Single");
+  const [releaseDate, setReleaseDate] = useState<string>("");
   const [tracks, setTracks] = useState<string[]>(["", ""]);
   const [coverFile, setCoverFile] = useState<File | null>(null);
   const [docFile, setDocFile] = useState<File | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState<boolean>(false);
 
-  const minRecommendedDate = useMemo(() => {
+  const minRecommendedDate = useMemo<string>(() => {
     const d = new Date();
     d.setDate(d.getDate() + 20);
     return d.toISOString().split("T")[0];
   }, []);
 
-  const isDateTooEarly = releaseDate !== "" && releaseDate < minRecommendedDate;
+  const isDateTooEarly: boolean =
+    releaseDate !== "" && releaseDate < minRecommendedDate;
 
-  const handleTrackChange = (index: number, value: string) => {
+  const handleTrackChange = (index: number, value: string): void => {
     const updated = [...tracks];
     updated[index] = value;
     setTracks(updated);
   };
 
-  const addTrack = () => setTracks([...tracks, ""]);
+  const addTrack = (): void => setTracks([...tracks, ""]);
 
-  const removeTrack = (index: number) => {
+  const removeTrack = (index: number): void => {
     if (tracks.length > 2) {
       setTracks(tracks.filter((_, i) => i !== index));
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleReleaseDateChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ): void => {
+    setReleaseDate(e.target.value);
+  };
+
+  const handleCoverFileChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ): void => {
+    setCoverFile(e.target.files?.[0] ?? null);
+  };
+
+  const handleDocFileChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ): void => {
+    setDocFile(e.target.files?.[0] ?? null);
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
     setSubmitted(true);
   };
@@ -332,7 +352,7 @@ export const ReleaseForm: React.FC = () => {
                     type="file"
                     required
                     accept=".jpg,.jpeg,.png"
-                    onChange={(e) => setCoverFile(e.target.files?.[0] || null)}
+                    onChange={handleCoverFileChange}
                     className="hidden"
                   />
                 </label>
@@ -359,7 +379,7 @@ export const ReleaseForm: React.FC = () => {
                   <input
                     type="file"
                     accept=".doc,.docx"
-                    onChange={(e) => setDocFile(e.target.files?.[0] || null)}
+                    onChange={handleDocFileChange}
                     className="hidden"
                   />
                 </label>
@@ -406,7 +426,7 @@ export const ReleaseForm: React.FC = () => {
                   type="date"
                   required
                   value={releaseDate}
-                  onChange={(e) => setReleaseDate(e.target.value)}
+                  onChange={handleReleaseDateChange}
                   className="w-full bg-transparent text-white text-sm focus:outline-none scheme-dark"
                 />
               </div>

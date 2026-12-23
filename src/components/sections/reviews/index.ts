@@ -1,3 +1,3 @@
 export { ReviewsSection } from "./ReviewsSection";
 export { ReviewCard } from "./ReviewCard";
-export * from "./types";
+export type { Review } from "@/types/review";

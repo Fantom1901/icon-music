@@ -1,11 +1,8 @@
 import React from "react";
 import Image from "next/image";
+import type { BusinessCase } from "@/types/business";
 
-export interface CaseCardProps {
-  client: string;
-  task: string;
-  imageSrc: string;
-}
+export type CaseCardProps = BusinessCase;
 
 export const CaseCard: React.FC<CaseCardProps> = ({
                                                     client,

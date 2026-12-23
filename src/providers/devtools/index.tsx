@@ -6,10 +6,14 @@ import {
   DevtoolsProvider as DevtoolsProviderBase,
 } from "@refinedev/devtools";
 
-export const DevtoolsProvider = (props: React.PropsWithChildren) => {
+interface DevtoolsProviderProps {
+  children: React.ReactNode;
+}
+
+export const DevtoolsProvider = ({ children }: DevtoolsProviderProps) => {
   return (
     <DevtoolsProviderBase>
-      {props.children}
+      {children}
       <DevtoolsPanel />
     </DevtoolsProviderBase>
   );

@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { Card, Space, Tag, Typography } from "antd";
-import type { DemoSubmission } from "@data/admin-submissions";
+import type { DemoSubmission } from "@/types/demo";
+
+interface DemoSubmissionDetailsProps {
+  submission: DemoSubmission;
+}
 
 export function DemoSubmissionDetails({
   submission,
-}: {
-  submission: DemoSubmission;
-}) {
+}: DemoSubmissionDetailsProps) {
   return (
     <Space direction="vertical" size={20} style={{ width: "100%" }}>
       <div className="admin-page-title">
@@ -51,7 +53,12 @@ export function DemoSubmissionDetails({
   );
 }
 
-function Detail({ label, value }: { label: string; value: string }) {
+interface DetailProps {
+  label: string;
+  value: string;
+}
+
+function Detail({ label, value }: DetailProps) {
   return (
     <div className="admin-detail-item">
       <Typography.Text className="admin-detail-label">{label}</Typography.Text>

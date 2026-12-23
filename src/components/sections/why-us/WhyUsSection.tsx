@@ -4,9 +4,9 @@ import React from "react";
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import { SectionHeader } from "@/components/ui/section-header";
-import { WhyUsCard } from "./WhyUsCard";
+import { WhyUsCard, type WhyUsCardProps } from "./WhyUsCard";
 
-const ADVANTAGES = [
+const ADVANTAGES: WhyUsCardProps[] = [
   {
     id: "01",
     title: "Оборудование",

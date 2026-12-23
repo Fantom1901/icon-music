@@ -2,11 +2,13 @@ import { notFound } from "next/navigation";
 import { labelApplications } from "@data/admin-submissions";
 import { LabelApplicationDetails } from "@components/admin/label-application-details";
 
+interface LabelApplicationDetailPageProps {
+  params: Promise<{ id: string }>;
+}
+
 export default async function LabelApplicationDetailPage({
   params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+}: LabelApplicationDetailPageProps) {
   const { id } = await params;
   const application = labelApplications.find((item) => item.id === id);
   if (!application) notFound();

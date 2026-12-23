@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { Card, Space, Tag, Typography } from "antd";
-import type { LabelApplication } from "@data/admin-submissions";
+import type { DemoFile } from "@/types/demo";
+import type { LabelApplication } from "@/types/label";
+
+interface LabelApplicationDetailsProps {
+  application: LabelApplication;
+}
 
 export function LabelApplicationDetails({
   application,
-}: {
-  application: LabelApplication;
-}) {
+}: LabelApplicationDetailsProps) {
   const details: Array<[string, string, boolean?]> = [
     ["Имя артиста / название проекта", application.artistName],
     ["Откуда автор", application.location],
@@ -62,13 +65,12 @@ export function LabelApplicationDetails({
   );
 }
 
-function AttachmentList({
-  label,
-  files,
-}: {
+interface AttachmentListProps {
   label: string;
-  files: { name: string; url?: string }[];
-}) {
+  files: DemoFile[];
+}
+
+function AttachmentList({ label, files }: AttachmentListProps) {
   return (
     <div className="admin-detail-item admin-detail-item--wide">
       <Typography.Text className="admin-detail-label">{label}</Typography.Text>

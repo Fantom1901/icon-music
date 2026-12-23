@@ -5,8 +5,14 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 
+interface LabelArtist {
+  name: string;
+  image: string;
+  yandexMusicUrl: string;
+}
+
 // База артистов: заполняй ссылки на Яндекс Музыку и пути к фото
-const ARTISTS = [
+const ARTISTS: LabelArtist[] = [
   {
     name: "Yasan",
     image: "/images/label/artists/yasan.jpg",

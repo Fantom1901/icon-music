@@ -1,43 +1,6 @@
-export type DemoFile = {
-  name: string;
-  url?: string;
-};
-
-export type DemoSubmission = {
-  id: string;
-  name: string;
-  phone: string;
-  submittedAt: string;
-  demos: DemoFile[];
-};
-
-export type GeneralSubmission = {
-  id: string;
-  name: string;
-  phone: string;
-  email: string;
-  message: string;
-  submittedAt: string;
-};
-
-export type LabelApplication = {
-  id: string;
-  artistName: string;
-  about: string;
-  location: string;
-  pastProjects: string;
-  streamingLinks: string[];
-  releaseAchievements: string;
-  promoVisuals: DemoFile[];
-  releaseSchedule: string;
-  plannedMusic: string;
-  demos: DemoFile[];
-  collaboration: string;
-  socialLinks: string[];
-  phone: string;
-  email: string;
-  submittedAt: string;
-};
+import type { DemoSubmission } from "@/types/demo";
+import type { LabelApplication } from "@/types/label";
+import type { GeneralSubmission } from "@/types/submission";
 
 export const demoSubmissions: DemoSubmission[] = [
   {

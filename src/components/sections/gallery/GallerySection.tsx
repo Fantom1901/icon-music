@@ -4,7 +4,17 @@ import React from "react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { GalleryCard } from "./GalleryCard";
 
-const GALLERY_ITEMS = [
+interface GalleryItem {
+  id: string;
+  title: string;
+  category: string;
+  src: string;
+  alt: string;
+  className: string;
+  objectPosition?: string;
+}
+
+const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "control-room",
     title: "Главная аппаратная",

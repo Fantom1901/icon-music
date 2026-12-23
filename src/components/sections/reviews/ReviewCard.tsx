@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { Quote } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import type { Review } from "./types";
+import type { Review } from "@/types/review";
 
 interface ReviewCardProps {
   review: Review;

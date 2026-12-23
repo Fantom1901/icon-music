@@ -2,9 +2,10 @@
 
 import React from "react";
 import { SectionHeader } from "@/components/ui/section-header";
-import { CaseCard, type CaseCardProps } from "./CaseCard";
+import { CaseCard } from "./CaseCard";
+import type { BusinessCase } from "@/types/business";
 
-const CASES_DATA: CaseCardProps[] = [
+const CASES_DATA: BusinessCase[] = [
   {
     client: "Пятёрочка",
     task: "Запись корпоративной песни",

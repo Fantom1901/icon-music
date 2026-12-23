@@ -3,7 +3,7 @@
 import React from "react";
 import { motion, type Variants } from "framer-motion";
 import { Play, Pause, ExternalLink } from "lucide-react";
-import type { Track } from "./types";
+import type { Track } from "@/types/portfolio";
 
 interface TrackItemProps {
   track: Track;

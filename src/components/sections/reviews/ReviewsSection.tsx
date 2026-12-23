@@ -4,7 +4,7 @@ import React from "react";
 import { motion, type Variants } from "framer-motion";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ReviewCard } from "./ReviewCard";
-import type { Review } from "./types";
+import type { Review } from "@/types/review";
 
 const REVIEWS_DATA: Review[] = [
   {

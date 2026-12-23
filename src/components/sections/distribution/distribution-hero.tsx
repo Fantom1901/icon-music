@@ -2,10 +2,11 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import type { DistributionTab } from "@/types/distribution";
 
 interface DistributionHeroProps {
-  activeTab: "release" | "pitching";
-  onTabChange: (tab: "release" | "pitching") => void;
+  activeTab: DistributionTab;
+  onTabChange: (tab: DistributionTab) => void;
 }
 
 export const DistributionHero: React.FC<DistributionHeroProps> = ({

@@ -5,9 +5,9 @@ import { ArrowUpRight } from "lucide-react";
 import { SquareButton } from "@/components/ui/square-button";
 
 export const PitchingForm: React.FC = () => {
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState<boolean>(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
     setSubmitted(true);
   };

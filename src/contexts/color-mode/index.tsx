@@ -10,24 +10,26 @@ import { RefineThemes } from "@refinedev/antd";
 import { ConfigProvider, App as AntdApp, theme } from "antd";
 import Cookies from "js-cookie";
 
-type ColorModeContextType = {
-  mode: string;
+type ColorMode = "light" | "dark";
+
+interface ColorModeContextType {
+  mode: ColorMode;
   setMode: (mode: string) => void;
-};
+}
 
 export const ColorModeContext = createContext<ColorModeContextType>(
   {} as ColorModeContextType
 );
 
-type ColorModeContextProviderProps = {
-  defaultMode?: string;
-};
+interface ColorModeContextProviderProps {
+  defaultMode?: ColorMode;
+}
 
 export const ColorModeContextProvider: React.FC<
   PropsWithChildren<ColorModeContextProviderProps>
 > = ({ children, defaultMode }) => {
-  const [isMounted, setIsMounted] = useState(false);
-  const [mode, setMode] = useState(defaultMode || "light");
+  const [isMounted, setIsMounted] = useState<boolean>(false);
+  const [mode, setMode] = useState<ColorMode>(defaultMode ?? "light");
 
   useEffect(() => {
     setIsMounted(true);
@@ -35,8 +37,8 @@ export const ColorModeContextProvider: React.FC<
 
   useEffect(() => {
     if (isMounted) {
-      const theme = Cookies.get("theme") || "light";
-      setMode(theme);
+      const theme = Cookies.get("theme");
+      setMode(theme === "dark" ? "dark" : "light");
     }
   }, [isMounted]);
 

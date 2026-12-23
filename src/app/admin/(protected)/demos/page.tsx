@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { Card, Space, Table, Tag, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import { demoSubmissions, type DemoSubmission } from "@data/admin-submissions";
+import { demoSubmissions } from "@data/admin-submissions";
+import type { DemoSubmission } from "@/types/demo";
 
 const columns: ColumnsType<DemoSubmission> = [
   { title: "Имя", dataIndex: "name", key: "name" },

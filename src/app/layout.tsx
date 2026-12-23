@@ -21,11 +21,11 @@ const unbounded = Unbounded({
   display: "swap",
 });
 
-export default function RootLayout({
-                                     children,
-                                   }: Readonly<{
+interface RootLayoutProps {
   children: React.ReactNode;
-}>) {
+}
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="ru" className={`${inter.variable} ${unbounded.variable}`}>
       <body className="antialiased bg-black text-white">{children}</body>

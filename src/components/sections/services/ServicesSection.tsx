@@ -11,9 +11,9 @@ import {
   Megaphone,
 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
-import { ServiceCard } from "./ServiceCard";
+import { ServiceCard, type ServiceCardProps } from "./ServiceCard";
 
-const SERVICES_DATA = [
+const SERVICES_DATA: ServiceCardProps[] = [
   {
     id: "01",
     title: "Запись вокала и инструментов",
