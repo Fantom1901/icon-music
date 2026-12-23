@@ -2,9 +2,10 @@
 
 import dataProviderSimpleRest from "@refinedev/simple-rest";
 
+import { API_URL } from "@/lib/api";
+
 import type { DataProvider } from "@refinedev/core";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "https://api.fake-rest.refine.dev";
+export { API_URL };
 
 export const dataProvider: DataProvider = dataProviderSimpleRest(API_URL);
