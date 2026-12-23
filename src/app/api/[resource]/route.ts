@@ -1,10 +1,8 @@
 import { NextResponse } from "next/server";
 
-import {
-  createResource,
-  isResource,
-  listResource,
-} from "@/server/mock-db";
+import { isContentResource, isSubmissionResource } from "@/server/access";
+import { isAdminRequest } from "@/server/auth";
+import { createResource, isResource, listResource } from "@/server/mock-db";
 import { applyListQuery, parseListQuery } from "@/server/query";
 
 interface RouteContext {
@@ -22,6 +20,17 @@ function notFound(resource: string): NextResponse {
   );
 }
 
+function unauthorized(): NextResponse {
+  return NextResponse.json(
+    {
+      statusCode: 401,
+      error: "Unauthorized",
+      message: "Admin session required",
+    },
+    { status: 401 }
+  );
+}
+
 export async function GET(
   request: Request,
   { params }: RouteContext
@@ -30,6 +39,11 @@ export async function GET(
 
   if (!isResource(resource)) {
     return notFound(resource);
+  }
+
+  // Контент читается публично, заявки — только из админки.
+  if (!isContentResource(resource) && !(await isAdminRequest())) {
+    return unauthorized();
   }
 
   const query = parseListQuery(new URL(request.url).searchParams);
@@ -51,6 +65,11 @@ export async function POST(
 
   if (!isResource(resource)) {
     return notFound(resource);
+  }
+
+  // Публично создаются только заявки; контент и остальное — из админки.
+  if (!isSubmissionResource(resource) && !(await isAdminRequest())) {
+    return unauthorized();
   }
 
   const body = (await request.json()) as Record<string, unknown>;

@@ -37,6 +37,16 @@ POST /api/upload  (multipart/form-data, поле: file)
 -> 200 { "url": "https://cdn/.../track.mp3", "name": "track.mp3", "size": 5242880 }
 ```
 
+**Доступ (по cookie админ-сессии)**
+
+| Ресурс | Открыто публично | Требует админ-сессию |
+|---|---|---|
+| Заявки (`demos`, `requests`, `label-applications`, `distribution-submissions`) | `POST` (создание) | `GET`, `PATCH`, `DELETE` |
+| Контент (`tracks`, `reviews`, `services`, `pricing`, `gallery`) | `GET` | `POST`, `PATCH`, `DELETE` |
+| `POST /api/upload` | — | всегда |
+
+Приватные методы без валидной сессии возвращают `401 { statusCode, error, message }`.
+
 Общий тип файла во всех схемах:
 
 ```ts

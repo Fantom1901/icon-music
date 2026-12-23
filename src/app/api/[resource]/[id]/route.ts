@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+import { isContentResource } from "@/server/access";
+import { isAdminRequest } from "@/server/auth";
 import {
   deleteResource,
   getResource,
@@ -18,6 +20,13 @@ function notFound(message: string): NextResponse {
   );
 }
 
+function unauthorized(): NextResponse {
+  return NextResponse.json(
+    { statusCode: 401, error: "Unauthorized", message: "Admin session required" },
+    { status: 401 }
+  );
+}
+
 export async function GET(
   _request: Request,
   { params }: RouteContext
@@ -26,6 +35,11 @@ export async function GET(
 
   if (!isResource(resource)) {
     return notFound(`Unknown resource: ${resource}`);
+  }
+
+  // Контент читается публично, заявки — только из админки.
+  if (!isContentResource(resource) && !(await isAdminRequest())) {
+    return unauthorized();
   }
 
   const row = getResource(resource, id);
@@ -43,6 +57,10 @@ export async function PATCH(
     return notFound(`Unknown resource: ${resource}`);
   }
 
+  if (!(await isAdminRequest())) {
+    return unauthorized();
+  }
+
   const body = (await request.json()) as Record<string, unknown>;
   const row = updateResource(resource, id, body);
 
@@ -57,6 +75,10 @@ export async function DELETE(
 
   if (!isResource(resource)) {
     return notFound(`Unknown resource: ${resource}`);
+  }
+
+  if (!(await isAdminRequest())) {
+    return unauthorized();
   }
 
   return deleteResource(resource, id)

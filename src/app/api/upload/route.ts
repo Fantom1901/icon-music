@@ -1,12 +1,21 @@
 import { NextResponse } from "next/server";
 
+import { isAdminRequest } from "@/server/auth";
+
 const MAX_SIZE = 25 * 1024 * 1024; // 25 MB
 
 /**
  * Mock-загрузка файлов по контракту `POST /api/upload`.
- * Реальный бэкенд вернёт постоянный URL хранилища.
+ * Доступно только из админки. Реальный бэкенд вернёт постоянный URL хранилища.
  */
 export async function POST(request: Request): Promise<NextResponse> {
+  if (!(await isAdminRequest())) {
+    return NextResponse.json(
+      { statusCode: 401, error: "Unauthorized", message: "Admin session required" },
+      { status: 401 }
+    );
+  }
+
   const formData = await request.formData();
   const file = formData.get("file");
 
