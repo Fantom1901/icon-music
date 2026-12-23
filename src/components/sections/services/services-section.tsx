@@ -13,7 +13,7 @@ import React from "react";
 
 import { SectionHeader } from "@/components/ui/section-header";
 
-import { ServiceCard, type ServiceCardProps } from "./ServiceCard";
+import { ServiceCard, type ServiceCardProps } from "./service-card";
 
 const SERVICES_DATA: ServiceCardProps[] = [
   {

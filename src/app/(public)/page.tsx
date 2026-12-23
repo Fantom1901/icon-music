@@ -5,7 +5,7 @@ import { ServicesSection } from "@/components/sections/services";
 import { PortfolioSection } from "@/components/sections/shared";
 import { WhyUsSection } from "@/components/sections/why-us";
 import { createPageMetadata } from "@/lib/seo";
-import { ReviewsSection } from "@components/sections/reviews/ReviewsSection";
+import { ReviewsSection } from "@components/sections/reviews/reviews-section";
 
 import type { Metadata } from "next";
 

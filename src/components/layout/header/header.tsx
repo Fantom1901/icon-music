@@ -6,9 +6,9 @@ import React, { useState } from "react";
 
 
 import { Button } from "@components/ui/rounded-button";
-import { UnderlineLink } from "@components/ui/UnderlineLink";
+import { UnderlineLink } from "@components/ui/underline-link";
 
-import { Logo } from "./Logo";
+import { Logo } from "./logo";
 
 const NAV_LINKS = [
   { label: "Корпоративным клиентам", href: "/business" },

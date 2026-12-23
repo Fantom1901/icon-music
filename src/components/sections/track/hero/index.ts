@@ -1,1 +1,1 @@
-export { TrackHero } from "./TrackHero";
+export { TrackHero } from "./track-hero";

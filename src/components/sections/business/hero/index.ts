@@ -1,4 +1,4 @@
-export { BusinessHero } from "./BusinessHero";
-export { BusinessVideo } from "./BusinessVideo";
-export { BusinessClients } from "./BusinessClients";
-export { BusinessVideoModal } from "./BusinessVideoModal";
+export { BusinessHero } from "./business-hero";
+export { BusinessVideo } from "./business-video";
+export { BusinessClients } from "./business-clients";
+export { BusinessVideoModal } from "./business-video-modal";

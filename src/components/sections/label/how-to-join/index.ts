@@ -1,1 +1,1 @@
-export { HowToJoin } from "./HowToJoin";
+export { HowToJoin } from "./how-to-join";

@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import React from "react";
 
-import { DemoForm } from "@/components/forms/DemoForm";
+import { DemoForm } from "@/components/forms/demo-form";
 import { Modal } from "@/components/ui/modal";
 
 export default function DemoModalPage() {

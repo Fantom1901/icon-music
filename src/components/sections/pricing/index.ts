@@ -1,2 +1,2 @@
-export { PricingSection } from "./PricingSection";
-export { PricingItem } from "./PricingItem";
+export { PricingSection } from "./pricing-section";
+export { PricingItem } from "./pricing-item";

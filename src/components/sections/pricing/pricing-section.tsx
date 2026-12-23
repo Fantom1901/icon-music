@@ -6,7 +6,7 @@ import React from "react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SquareButton } from "@/components/ui/square-button";
 
-import { PricingItem, type PricingItemProps } from "./PricingItem";
+import { PricingItem, type PricingItemProps } from "./pricing-item";
 
 // Пары элементов, которые должны находиться на одной линии
 const PRICING_PAIRS: [PricingItemProps, PricingItemProps][] = [

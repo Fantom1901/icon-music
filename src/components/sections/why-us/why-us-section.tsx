@@ -6,7 +6,7 @@ import React from "react";
 
 import { SectionHeader } from "@/components/ui/section-header";
 
-import { WhyUsCard, type WhyUsCardProps } from "./WhyUsCard";
+import { WhyUsCard, type WhyUsCardProps } from "./why-us-card";
 
 const ADVANTAGES: WhyUsCardProps[] = [
   {

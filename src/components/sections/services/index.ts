@@ -1,2 +1,2 @@
-export { ServicesSection } from "./ServicesSection";
-export { ServiceCard } from "./ServiceCard";
+export { ServicesSection } from "./services-section";
+export { ServiceCard } from "./service-card";

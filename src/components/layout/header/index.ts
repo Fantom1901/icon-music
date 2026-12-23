@@ -1,2 +1,2 @@
-export * from "./Header";
-export * from "./Logo";
+export * from "./header";
+export * from "./logo";

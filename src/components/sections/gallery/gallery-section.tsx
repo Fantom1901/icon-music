@@ -4,7 +4,7 @@ import React from "react";
 
 import { SectionHeader } from "@/components/ui/section-header";
 
-import { GalleryCard } from "./GalleryCard";
+import { GalleryCard } from "./gallery-card";
 
 interface GalleryItem {
   id: string;

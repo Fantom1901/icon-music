@@ -4,7 +4,7 @@ import { motion, type Variants } from "framer-motion";
 import { Mic, Waves, KeyboardMusic, Disc3 } from "lucide-react";
 import React from "react";
 
-import { ServiceCard } from "@/components/sections/services/ServiceCard";
+import { ServiceCard } from "@/components/sections/services/service-card";
 import { SectionHeader } from "@/components/ui/section-header";
 
 import type { BusinessService } from "@/types/business";

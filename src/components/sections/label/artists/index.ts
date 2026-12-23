@@ -1,1 +1,1 @@
-export { LabelArtists } from "./LabelArtists";
+export { LabelArtists } from "./label-artists";

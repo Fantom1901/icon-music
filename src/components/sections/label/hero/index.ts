@@ -1,1 +1,1 @@
-export { LabelHero } from "./LabelHero";
+export { LabelHero } from "./label-hero";

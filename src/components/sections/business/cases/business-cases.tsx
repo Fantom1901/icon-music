@@ -4,7 +4,7 @@ import React from "react";
 
 import { SectionHeader } from "@/components/ui/section-header";
 
-import { CaseCard } from "./CaseCard";
+import { CaseCard } from "./case-card";
 
 import type { BusinessCase } from "@/types/business";
 

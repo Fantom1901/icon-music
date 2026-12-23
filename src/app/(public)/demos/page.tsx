@@ -2,7 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
-import { DemoForm } from "@/components/forms/DemoForm";
+import { DemoForm } from "@/components/forms/demo-form";
 import { createPageMetadata } from "@/lib/seo";
 
 import type { Metadata } from "next";

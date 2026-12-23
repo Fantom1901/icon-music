@@ -7,12 +7,12 @@ import React, { useState } from "react";
 
 import { SquareButton } from "@/components/ui/square-button";
 
-import { BusinessClients } from "./BusinessClients";
-import { BusinessVideo } from "./BusinessVideo";
+import { BusinessClients } from "./business-clients";
+import { BusinessVideo } from "./business-video";
 
 const BusinessVideoModal = dynamic(
   () =>
-    import("./BusinessVideoModal").then((module) => module.BusinessVideoModal),
+    import("./business-video-modal").then((module) => module.BusinessVideoModal),
   { ssr: false }
 );
 

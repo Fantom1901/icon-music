@@ -5,7 +5,7 @@ import React, { useState } from "react";
 
 import { SectionHeader } from "@/components/ui/section-header";
 
-import { TrackItem } from "./TrackItem";
+import { TrackItem } from "./track-item";
 
 import type { Track } from "@/types/portfolio";
 

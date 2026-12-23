@@ -5,7 +5,7 @@ import React from "react";
 
 import { SectionHeader } from "@/components/ui/section-header";
 
-import { ReviewCard } from "./ReviewCard";
+import { ReviewCard } from "./review-card";
 
 import type { Review } from "@/types/review";
 

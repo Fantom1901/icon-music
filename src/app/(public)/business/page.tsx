@@ -1,6 +1,6 @@
 import React from "react";
 
-import { BusinessServices } from "@/components/sections/business/BusinessServices";
+import { BusinessServices } from "@/components/sections/business/business-services";
 import { BusinessCases } from "@/components/sections/business/cases";
 import { BusinessHero } from "@/components/sections/business/hero";
 import { createPageMetadata } from "@/lib/seo";
