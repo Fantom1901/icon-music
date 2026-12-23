@@ -13,8 +13,12 @@ interface AntdProviderProps {
 export const AntdProvider: React.FC<AntdProviderProps> = ({ children, defaultMode }) => {
   return (
     <AntdRegistry>
-      {/* Теперь StyleProvider живет в клиентской среде и не ругается */}
-      <StyleProvider layer hashPriority="high">
+      {/*
+       * `layer` НЕ включаем: админка изолирована от Tailwind (globals.css
+       * подключается только в (public)), поэтому AntD-стили должны идти
+       * вне @layer и рендериться нативно, как в обычном AntD-приложении.
+       */}
+      <StyleProvider hashPriority="high">
         <ConfigProvider
           theme={{
             algorithm: defaultMode === "dark" ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
