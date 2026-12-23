@@ -8,6 +8,7 @@ export const Logo: React.FC = () => {
     <Image
       src={logoImg}
       alt="Логотип"
+      sizes="40px"
       priority
       className="h-full w-auto object-contain"
     />

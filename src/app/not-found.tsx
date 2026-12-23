@@ -1,15 +1,19 @@
-"use client";
-
-import { Suspense } from "react";
-import { ErrorComponent } from "@refinedev/antd";
-import { Authenticated } from "@refinedev/core";
+// src/app/not-found.tsx
+import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <Suspense>
-      <Authenticated key="not-found">
-        <ErrorComponent />
-      </Authenticated>
-    </Suspense>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-black text-white px-4 text-center">
+      <h1 className="text-7xl font-bold tracking-tight mb-4">404</h1>
+      <p className="text-lg text-neutral-400 mb-8 max-w-md">
+        Страница не найдена или была перемещена.
+      </p>
+      <Link
+        href="/"
+        className="px-6 py-3 bg-white text-black font-medium rounded-lg hover:bg-neutral-200 transition-colors"
+      >
+        Вернуться на главную
+      </Link>
+    </div>
   );
 }

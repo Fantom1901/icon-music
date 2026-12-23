@@ -15,6 +15,7 @@ export const HeroSection: React.FC = () => {
           alt="Студия звукозаписи ICON MUSIC Владивосток"
           fill
           priority
+          sizes="100vw"
           className="object-cover object-center opacity-40 brightness-75 contrast-125"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/40 to-black" />

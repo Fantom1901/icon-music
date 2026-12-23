@@ -111,7 +111,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Нижняя ультратонкая полоса */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs md:text-sm text-white/30 font-normal">
+        <div className="pt-8 border-t text-neutral-400 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs md:text-sm text-white/30 font-normal">
           <p>© {currentYear} ICON MUSIC. Все права защищены.</p>
           <p className="tracking-wide">
             Created by <span className="text-white/60 font-medium hover:text-white transition-colors cursor-default">Nixa</span>
