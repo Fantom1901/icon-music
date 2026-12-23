@@ -7,7 +7,7 @@ import { useState } from "react";
 import { SUBMISSION_STATUSES } from "@/types/admin";
 import { FileList } from "@components/admin/file-list";
 import { ListFilterSelect } from "@components/admin/list-filter-select";
-import { SubmissionStatusSelect } from "@components/admin/submission-status-select";
+import { SubmissionStatusTag } from "@components/admin/submission-status-tag";
 
 import type { DemoSubmissionRecord } from "@/types/admin";
 
@@ -51,13 +51,7 @@ export default function DemoSubmissionsList() {
         <Table.Column
           dataIndex="status"
           title="Статус"
-          render={(value, record) => (
-            <SubmissionStatusSelect
-              resource="demos"
-              id={String(record.id)}
-              value={value}
-            />
-          )}
+          render={(value) => <SubmissionStatusTag status={value} />}
         />
         <Table.Column
           title=""

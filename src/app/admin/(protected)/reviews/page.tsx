@@ -3,11 +3,10 @@
 import {
   DeleteButton,
   EditButton,
-  ImageField,
   List,
   useTable,
 } from "@refinedev/antd";
-import { Space, Table, Typography } from "antd";
+import { Image, Space, Table, Typography } from "antd";
 
 import type { CmsReview } from "@/types/content";
 
@@ -25,7 +24,17 @@ export default function ReviewsList() {
           dataIndex="avatar"
           title="Аватар"
           render={(value) =>
-            value ? <ImageField value={value} width={48} /> : "—"
+            value ? (
+              <Image
+                src={value}
+                alt="Аватар"
+                width={48}
+                height={48}
+                style={{ objectFit: "cover", borderRadius: "50%" }}
+              />
+            ) : (
+              "—"
+            )
           }
         />
         <Table.Column dataIndex="name" title="Имя" />

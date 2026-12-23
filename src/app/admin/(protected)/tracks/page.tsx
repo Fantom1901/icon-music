@@ -3,12 +3,11 @@
 import {
   DeleteButton,
   EditButton,
-  ImageField,
   List,
   UrlField,
   useTable,
 } from "@refinedev/antd";
-import { Space, Table } from "antd";
+import { Image, Space, Table } from "antd";
 
 import type { CmsTrack } from "@/types/content";
 
@@ -26,7 +25,17 @@ export default function TracksList() {
           dataIndex="coverUrl"
           title="Обложка"
           render={(value) =>
-            value ? <ImageField value={value} width={48} /> : "—"
+            value ? (
+              <Image
+                src={value}
+                alt="Обложка"
+                width={48}
+                height={48}
+                style={{ objectFit: "cover", borderRadius: 4 }}
+              />
+            ) : (
+              "—"
+            )
           }
         />
         <Table.Column dataIndex="artist" title="Артист" />

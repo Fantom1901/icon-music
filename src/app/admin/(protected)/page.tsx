@@ -120,8 +120,10 @@ function SectionGroup({
 export default function AdminOverviewPage() {
   return (
     <Space direction="vertical" size={24} style={{ width: "100%" }}>
-      <div className="admin-page-title">
-        <Typography.Title level={2}>Обзор</Typography.Title>
+      <div style={{ marginBottom: 24 }}>
+        <Typography.Title level={2} style={{ marginTop: 0 }}>
+          Обзор
+        </Typography.Title>
         <Typography.Text type="secondary">
           Заявки и управление контентом сайта.
         </Typography.Text>

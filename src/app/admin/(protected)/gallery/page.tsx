@@ -3,11 +3,10 @@
 import {
   DeleteButton,
   EditButton,
-  ImageField,
   List,
   useTable,
 } from "@refinedev/antd";
-import { Space, Table, Typography } from "antd";
+import { Image, Space, Table, Typography } from "antd";
 
 import type { CmsGalleryItem } from "@/types/content";
 
@@ -25,7 +24,17 @@ export default function GalleryList() {
           dataIndex="src"
           title="Изображение"
           render={(value) =>
-            value ? <ImageField value={value} width={80} /> : "—"
+            value ? (
+              <Image
+                src={value}
+                alt="Изображение галереи"
+                width={80}
+                height={60}
+                style={{ objectFit: "cover", borderRadius: 4 }}
+              />
+            ) : (
+              "—"
+            )
           }
         />
         <Table.Column dataIndex="title" title="Название" />
