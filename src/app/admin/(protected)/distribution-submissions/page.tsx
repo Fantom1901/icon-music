@@ -1,20 +1,54 @@
 "use client";
 
 import { DateField, List, ShowButton, useTable } from "@refinedev/antd";
-import { Table, Tag } from "antd";
+import { Space, Table, Tag } from "antd";
+import { useState } from "react";
 
+import { SUBMISSION_STATUSES } from "@/types/admin";
+import { ListFilterSelect } from "@components/admin/list-filter-select";
 import { SubmissionStatusSelect } from "@components/admin/submission-status-select";
 
 import type { DistributionSubmissionRecord } from "@/types/admin";
 
+const TYPE_OPTIONS = [
+  { value: "release", label: "Релиз" },
+  { value: "pitching", label: "Питчинг" },
+];
+
 export default function DistributionSubmissionsList() {
+  const [status, setStatus] = useState<string>();
+  const [type, setType] = useState<string>();
+
   const { tableProps } = useTable<DistributionSubmissionRecord>({
     resource: "distribution-submissions",
     syncWithLocation: true,
+    filters: {
+      permanent: [
+        { field: "status", operator: "eq", value: status },
+        { field: "type", operator: "eq", value: type },
+      ],
+    },
   });
 
   return (
     <List title="Дистрибуция и питчинг">
+      <Space size={12} wrap>
+        <ListFilterSelect
+          placeholder="Тип"
+          value={type}
+          options={TYPE_OPTIONS}
+          onChange={setType}
+        />
+        <ListFilterSelect
+          placeholder="Статус"
+          value={status}
+          options={SUBMISSION_STATUSES.map((item) => ({
+            value: item.value,
+            label: item.label,
+          }))}
+          onChange={setStatus}
+        />
+      </Space>
       <Table {...tableProps} rowKey="id" scroll={{ x: 900 }}>
         <Table.Column
           dataIndex="type"

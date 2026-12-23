@@ -2,19 +2,36 @@
 
 import { DateField, List, ShowButton, useTable } from "@refinedev/antd";
 import { Table, Typography } from "antd";
+import { useState } from "react";
 
+import { SUBMISSION_STATUSES } from "@/types/admin";
+import { ListFilterSelect } from "@components/admin/list-filter-select";
 import { SubmissionStatusSelect } from "@components/admin/submission-status-select";
 
 import type { RequestRecord } from "@/types/admin";
 
 export default function RequestsList() {
+  const [status, setStatus] = useState<string>();
+
   const { tableProps } = useTable<RequestRecord>({
     resource: "requests",
     syncWithLocation: true,
+    filters: {
+      permanent: [{ field: "status", operator: "eq", value: status }],
+    },
   });
 
   return (
     <List title="Общие заявки">
+      <ListFilterSelect
+        placeholder="Статус"
+        value={status}
+        options={SUBMISSION_STATUSES.map((item) => ({
+          value: item.value,
+          label: item.label,
+        }))}
+        onChange={setStatus}
+      />
       <Table {...tableProps} rowKey="id" scroll={{ x: 800 }}>
         <Table.Column dataIndex="name" title="Имя" />
         <Table.Column dataIndex="phone" title="Телефон" />
