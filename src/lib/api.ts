@@ -16,6 +16,7 @@ export async function uploadFile(file: File): Promise<UploadedFile> {
   const response = await fetch(`${API_URL}/upload`, {
     method: "POST",
     body,
+    credentials: "include",
   });
 
   if (!response.ok) {

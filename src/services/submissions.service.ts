@@ -1,3 +1,5 @@
+import { API_URL } from "@/lib/api";
+
 import {
   demoSubmissions,
   generalSubmissions,
@@ -22,25 +24,23 @@ import type {
   GeneralSubmission,
 } from "@/types/submission";
 
-const DEMO_SUBMISSION_DELAY_MS = 1000;
-
-const distributionSubmissions: DistributionSubmission[] = [];
-
-let submissionSequence = 0;
-
-function createMockId(prefix: string): string {
-  submissionSequence += 1;
-  return `${prefix}-${Date.now()}-${submissionSequence}`;
-}
-
-function formatSubmissionDate(): string {
-  return new Date().toLocaleDateString("ru-RU");
-}
-
-function delay(milliseconds: number): Promise<void> {
-  return new Promise((resolve) => {
-    setTimeout(resolve, milliseconds);
+/**
+ * Публичные формы отправляют заявки на FastAPI-бэкенд.
+ * `credentials: "include"` нужен, чтобы браузер приложил cookie на :8000.
+ */
+async function postJson<T>(path: string, body: unknown): Promise<T> {
+  const response = await fetch(`${API_URL}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify(body),
   });
+
+  if (!response.ok) {
+    throw new Error(`Request failed: ${response.status}`);
+  }
+
+  return (await response.json()) as T;
 }
 
 export function getDemoSubmissions(): DemoSubmission[] {
@@ -56,19 +56,11 @@ export function getDemoSubmissionById(
 export async function createDemoSubmission(
   input: DemoSubmissionInput
 ): Promise<DemoSubmission> {
-  await delay(DEMO_SUBMISSION_DELAY_MS);
-
-  const submission: DemoSubmission = {
-    id: createMockId("demo"),
+  return postJson<DemoSubmission>("/demos", {
     name: input.name,
     phone: input.phone,
-    submittedAt: formatSubmissionDate(),
     demos: input.demos,
-  };
-
-  demoSubmissions.push(submission);
-
-  return submission;
+  });
 }
 
 export function getGeneralSubmissions(): GeneralSubmission[] {
@@ -79,18 +71,13 @@ export async function createGeneralSubmission(
   input: ContactFormValues
 ): Promise<GeneralSubmission> {
   const isEmail = input.contact.includes("@");
-  const submission: GeneralSubmission = {
-    id: createMockId("request"),
+
+  return postJson<GeneralSubmission>("/requests", {
     name: input.name,
     phone: isEmail ? "" : input.contact,
     email: isEmail ? input.contact : "",
     message: input.message,
-    submittedAt: formatSubmissionDate(),
-  };
-
-  generalSubmissions.push(submission);
-
-  return submission;
+  });
 }
 
 export function getLabelApplications(): LabelApplication[] {
@@ -106,49 +93,29 @@ export function getLabelApplicationById(
 export async function createLabelApplication(
   input: LabelApplicationInput
 ): Promise<LabelApplication> {
-  const application: LabelApplication = {
-    ...input,
-    id: createMockId("label"),
-    submittedAt: formatSubmissionDate(),
-  };
-
-  labelApplications.push(application);
-
-  return application;
+  return postJson<LabelApplication>("/label-applications", input);
 }
 
 export function getDistributionSubmissions(): DistributionSubmission[] {
-  return distributionSubmissions;
+  return [];
 }
 
 export async function createReleaseSubmission(
   input: ReleaseFormValues
 ): Promise<DistributionSubmission> {
-  const submission: DistributionSubmission = {
-    id: createMockId("release"),
+  return postJson<DistributionSubmission>("/distribution-submissions", {
     type: "release",
-    submittedAt: formatSubmissionDate(),
     release: input,
-  };
-
-  distributionSubmissions.push(submission);
-
-  return submission;
+  });
 }
 
 export async function createPitchingSubmission(
   input: PitchingFormValues
 ): Promise<DistributionSubmission> {
-  const submission: DistributionSubmission = {
-    id: createMockId("pitching"),
+  return postJson<DistributionSubmission>("/distribution-submissions", {
     type: "pitching",
-    submittedAt: formatSubmissionDate(),
     pitching: input,
-  };
-
-  distributionSubmissions.push(submission);
-
-  return submission;
+  });
 }
 
 export const submissionsService = {
