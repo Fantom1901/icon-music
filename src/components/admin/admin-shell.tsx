@@ -13,14 +13,37 @@ const { Sider, Header, Content } = Layout;
 
 const menuItems: MenuProps["items"] = [
   { key: "/admin", label: <Link href="/admin">Обзор</Link> },
-  { key: "/admin/demos", label: <Link href="/admin/demos">Демо-заявки</Link> },
   {
-    key: "/admin/requests",
-    label: <Link href="/admin/requests">Общие заявки</Link>,
+    type: "group",
+    label: "Заявки",
+    children: [
+      { key: "/admin/demos", label: <Link href="/admin/demos">Демо-заявки</Link> },
+      {
+        key: "/admin/requests",
+        label: <Link href="/admin/requests">Общие заявки</Link>,
+      },
+      {
+        key: "/admin/label-applications",
+        label: <Link href="/admin/label-applications">Заявки на лейбл</Link>,
+      },
+      {
+        key: "/admin/distribution-submissions",
+        label: (
+          <Link href="/admin/distribution-submissions">Дистрибуция</Link>
+        ),
+      },
+    ],
   },
   {
-    key: "/admin/label-applications",
-    label: <Link href="/admin/label-applications">Заявки на лейбл</Link>,
+    type: "group",
+    label: "Контент",
+    children: [
+      { key: "/admin/tracks", label: <Link href="/admin/tracks">Треки</Link> },
+      { key: "/admin/reviews", label: <Link href="/admin/reviews">Отзывы</Link> },
+      { key: "/admin/services", label: <Link href="/admin/services">Услуги</Link> },
+      { key: "/admin/pricing", label: <Link href="/admin/pricing">Прайс-лист</Link> },
+      { key: "/admin/gallery", label: <Link href="/admin/gallery">Галерея</Link> },
+    ],
   },
 ];
 
@@ -31,8 +54,12 @@ interface AdminShellProps {
 export function AdminShell({ children }: AdminShellProps) {
   const pathname = usePathname();
   const selectedKey =
-    menuItems
-      ?.map((item) => item?.key)
+    (menuItems ?? [])
+      .flatMap((item) =>
+        item && "children" in item && item.children
+          ? item.children.map((child) => child?.key)
+          : [item?.key]
+      )
       .filter((key): key is string => typeof key === "string")
       .sort((a, b) => b.length - a.length)
       .find((key) => pathname === key || pathname.startsWith(`${key}/`)) ??

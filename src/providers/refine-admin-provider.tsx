@@ -32,9 +32,65 @@ export function RefineAdminProvider({
                 dataProvider={dataProvider}
                 notificationProvider={useNotificationProvider}
                 resources={[
-                  { name: "demos", list: "/admin/demos", meta: { label: "Демо-заявки" } },
-                  { name: "general-requests", list: "/admin/requests", meta: { label: "Общие заявки" } },
-                  { name: "label-applications", list: "/admin/label-applications", meta: { label: "Заявки на лейбл" } },
+                  {
+                    name: "demos",
+                    list: "/admin/demos",
+                    show: "/admin/demos/:id",
+                    meta: { label: "Демо-заявки", group: "Заявки" },
+                  },
+                  {
+                    name: "requests",
+                    list: "/admin/requests",
+                    show: "/admin/requests/:id",
+                    meta: { label: "Общие заявки", group: "Заявки" },
+                  },
+                  {
+                    name: "label-applications",
+                    list: "/admin/label-applications",
+                    show: "/admin/label-applications/:id",
+                    meta: { label: "Заявки на лейбл", group: "Заявки" },
+                  },
+                  {
+                    name: "distribution-submissions",
+                    list: "/admin/distribution-submissions",
+                    show: "/admin/distribution-submissions/:id",
+                    meta: { label: "Дистрибуция", group: "Заявки" },
+                  },
+                  {
+                    name: "tracks",
+                    list: "/admin/tracks",
+                    create: "/admin/tracks/create",
+                    edit: "/admin/tracks/edit/:id",
+                    meta: { label: "Треки", group: "Контент" },
+                  },
+                  {
+                    name: "reviews",
+                    list: "/admin/reviews",
+                    create: "/admin/reviews/create",
+                    edit: "/admin/reviews/edit/:id",
+                    meta: { label: "Отзывы", group: "Контент" },
+                  },
+                  {
+                    name: "services",
+                    list: "/admin/services",
+                    create: "/admin/services/create",
+                    edit: "/admin/services/edit/:id",
+                    meta: { label: "Услуги", group: "Контент" },
+                  },
+                  {
+                    name: "pricing",
+                    list: "/admin/pricing",
+                    create: "/admin/pricing/create",
+                    edit: "/admin/pricing/edit/:id",
+                    meta: { label: "Прайс-лист", group: "Контент" },
+                  },
+                  {
+                    name: "gallery",
+                    list: "/admin/gallery",
+                    create: "/admin/gallery/create",
+                    edit: "/admin/gallery/edit/:id",
+                    meta: { label: "Галерея", group: "Контент" },
+                  },
                 ]}
                 options={{
                   syncWithLocation: true,
