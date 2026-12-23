@@ -1,10 +1,9 @@
-import { API_URL } from "@/lib/api";
-
 import {
   demoSubmissions,
   generalSubmissions,
   labelApplications,
 } from "@/data/admin-submissions";
+import { API_URL } from "@/lib/api";
 
 import type {
   DemoSubmission,
