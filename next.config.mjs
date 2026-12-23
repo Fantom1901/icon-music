@@ -9,6 +9,16 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ["antd", "@ant-design/icons", "lucide-react"],
   },
+  async rewrites() {
+    // Проксируем API и загрузки на FastAPI, чтобы браузер работал с одним
+    // origin (cookie `admin_session` уходит без CORS-конфликтов).
+    const backendUrl = process.env.BACKEND_URL || "http://localhost:8000";
+
+    return [
+      { source: "/api/:path*", destination: `${backendUrl}/api/:path*` },
+      { source: "/uploads/:path*", destination: `${backendUrl}/uploads/:path*` },
+    ];
+  },
   async headers() {
     return [
       {

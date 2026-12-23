@@ -1,3 +1,6 @@
+// Один origin по умолчанию: запросы идут на `/api` и проксируются на FastAPI
+// через `rewrites()` в next.config.mjs, поэтому cookie `admin_session`
+// уходит без CORS-конфликтов.
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export interface UploadedFile {
