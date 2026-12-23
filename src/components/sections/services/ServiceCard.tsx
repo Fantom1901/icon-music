@@ -1,8 +1,10 @@
 "use client";
 
 import React from "react";
-import type { LucideIcon } from "lucide-react";
+
 import { Card } from "@/components/ui/card";
+
+import type { LucideIcon } from "lucide-react";
 
 export interface ServiceCardProps {
   id: string;

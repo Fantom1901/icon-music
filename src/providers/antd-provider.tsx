@@ -1,9 +1,9 @@
 "use client"; // <-- Самое главное
 
-import React from "react";
-import { ConfigProvider, theme as antdTheme } from "antd";
 import { StyleProvider } from "@ant-design/cssinjs";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
+import { ConfigProvider, theme as antdTheme } from "antd";
+import React from "react";
 
 interface AntdProviderProps {
   children: React.ReactNode;

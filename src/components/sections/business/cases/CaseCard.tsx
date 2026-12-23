@@ -1,5 +1,6 @@
-import React from "react";
 import Image from "next/image";
+import React from "react";
+
 import type { BusinessCase } from "@/types/business";
 
 export type CaseCardProps = BusinessCase;

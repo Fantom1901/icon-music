@@ -1,5 +1,6 @@
-import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
+
+import type { MetadataRoute } from "next";
 
 const PUBLIC_ROUTES = [
   { path: "", priority: 1 },

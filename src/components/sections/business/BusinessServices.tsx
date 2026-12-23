@@ -1,10 +1,12 @@
 "use client";
 
-import React from "react";
 import { motion, type Variants } from "framer-motion";
 import { Mic, Waves, KeyboardMusic, Disc3 } from "lucide-react";
-import { SectionHeader } from "@/components/ui/section-header";
+import React from "react";
+
 import { ServiceCard } from "@/components/sections/services/ServiceCard";
+import { SectionHeader } from "@/components/ui/section-header";
+
 import type { BusinessService } from "@/types/business";
 
 const BUSINESS_SERVICES_DATA: BusinessService[] = [

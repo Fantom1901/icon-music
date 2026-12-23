@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { Card, Space, Tag, Typography } from "antd";
+import Link from "next/link";
+
 import type { DemoSubmission } from "@/types/demo";
 
 interface DemoSubmissionDetailsProps {

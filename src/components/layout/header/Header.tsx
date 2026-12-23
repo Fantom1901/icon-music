@@ -1,11 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Logo } from "./Logo";
+import Link from "next/link";
+import React, { useState } from "react";
+
+
 import { Button } from "@components/ui/rounded-button";
 import { UnderlineLink } from "@components/ui/UnderlineLink";
+
+import { Logo } from "./Logo";
 
 const NAV_LINKS = [
   { label: "Корпоративным клиентам", href: "/business" },
@@ -16,29 +19,6 @@ const NAV_LINKS = [
 
 export const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-
-  // Варианты анимации для выпадающего мобильного меню
-  const mobileMenuVariants = {
-    closed: {
-      opacity: 0,
-      height: 0,
-      transition: {
-        duration: 0.25,
-        ease: "easeInOut",
-        when: "afterChildren",
-      },
-    },
-    open: {
-      opacity: 1,
-      height: "auto",
-      transition: {
-        duration: 0.3,
-        ease: "easeOut",
-        when: "beforeChildren",
-        staggerChildren: 0.05,
-      },
-    },
-  };
 
   // Варианты для пунктов меню (появление со сдвигом)
   const itemVariants = {

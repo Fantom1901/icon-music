@@ -1,9 +1,11 @@
 "use client";
 
-import React from "react";
 import { motion, type Variants } from "framer-motion";
+import React from "react";
+
 import { SectionHeader } from "@/components/ui/section-header";
 import { SquareButton } from "@/components/ui/square-button";
+
 import { PricingItem, type PricingItemProps } from "./PricingItem";
 
 // Пары элементов, которые должны находиться на одной линии

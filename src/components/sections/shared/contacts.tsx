@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
-import { SectionHeader } from "@components/ui/section-header";
 import { ArrowUpRight } from "lucide-react";
+import React, { useState } from "react";
+
+import { SectionHeader } from "@components/ui/section-header";
+
 import type { ContactFormValues } from "@/types/submission";
 
 export const Contacts: React.FC = () => {

@@ -1,9 +1,11 @@
-import React from "react";
-import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import React from "react";
+
 import { DemoForm } from "@/components/forms/DemoForm";
 import { createPageMetadata } from "@/lib/seo";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Отправка демо | ICON MUSIC",

@@ -1,10 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { Card, Space, Table, Typography } from "antd";
-import type { ColumnsType } from "antd/es/table";
+import Link from "next/link";
+
+
 import { labelApplications } from "@data/admin-submissions";
+
 import type { LabelApplication } from "@/types/label";
+import type { ColumnsType } from "antd/es/table";
 
 const columns: ColumnsType<LabelApplication> = [
   { title: "Артист / проект", dataIndex: "artistName", key: "artistName" },

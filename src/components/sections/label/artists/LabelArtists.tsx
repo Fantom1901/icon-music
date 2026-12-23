@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import React from "react";
+
 import { SectionHeader } from "@/components/ui/section-header";
 
 interface LabelArtist {

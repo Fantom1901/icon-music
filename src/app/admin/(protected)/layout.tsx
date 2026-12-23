@@ -1,7 +1,9 @@
-import type { ReactNode } from "react";
 import { cookies } from "next/headers";
-import { AdminShell } from "@components/admin/admin-shell";
+
 import { RefineAdminProvider } from "@/providers/refine-admin-provider";
+import { AdminShell } from "@components/admin/admin-shell";
+
+import type { ReactNode } from "react";
 
 interface AdminLayoutProps {
   children: ReactNode;

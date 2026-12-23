@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
 import { useRouter } from "next/navigation";
-import { Modal } from "@/components/ui/modal";
+import React from "react";
+
 import { DemoForm } from "@/components/forms/DemoForm";
+import { Modal } from "@/components/ui/modal";
 
 export default function DemoModalPage() {
   const router = useRouter();

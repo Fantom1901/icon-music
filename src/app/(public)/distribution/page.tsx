@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
 import { DistributionContent } from "@/components/sections/distribution/distribution-content";
 import { createPageMetadata } from "@/lib/seo";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Дистрибуция | ICON MUSIC",

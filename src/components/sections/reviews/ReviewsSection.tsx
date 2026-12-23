@@ -1,9 +1,12 @@
 "use client";
 
-import React from "react";
 import { motion, type Variants } from "framer-motion";
+import React from "react";
+
 import { SectionHeader } from "@/components/ui/section-header";
+
 import { ReviewCard } from "./ReviewCard";
+
 import type { Review } from "@/types/review";
 
 const REVIEWS_DATA: Review[] = [

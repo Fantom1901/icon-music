@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { Card, Col, Row, Space, Typography } from "antd";
+import Link from "next/link";
+
 import {
   demoSubmissions,
   generalSubmissions,

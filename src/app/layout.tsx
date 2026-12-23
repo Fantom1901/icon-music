@@ -1,12 +1,14 @@
 // src/app/layout.tsx
-import type { Metadata } from "next";
 import { Inter, Unbounded } from "next/font/google";
 import React from "react";
+
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/seo";
+
+import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {

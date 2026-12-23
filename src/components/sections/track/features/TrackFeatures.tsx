@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { SectionHeader } from "@/components/ui/section-header";
+
 import { Card } from "@/components/ui/card";
+import { SectionHeader } from "@/components/ui/section-header";
 
 interface TrackFeature {
   number: string;

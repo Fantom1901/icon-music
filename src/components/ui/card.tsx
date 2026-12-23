@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
 import { motion, type HTMLMotionProps, type Variants } from "framer-motion";
+import React from "react";
+
 import { cn } from "@/lib/utils";
 
 export const defaultCardVariants: Variants = {

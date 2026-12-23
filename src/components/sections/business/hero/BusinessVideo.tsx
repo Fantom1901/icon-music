@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
 import { Play, ExternalLink } from "lucide-react";
+import React, { useState } from "react";
 
 interface BusinessVideoProps {
   videoId: string;

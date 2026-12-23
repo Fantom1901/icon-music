@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { labelApplications } from "@data/admin-submissions";
+
 import { LabelApplicationDetails } from "@components/admin/label-application-details";
+import { labelApplications } from "@data/admin-submissions";
 
 interface LabelApplicationDetailPageProps {
   params: Promise<{ id: string }>;

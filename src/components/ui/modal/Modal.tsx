@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useCallback } from "react";
-import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import React, { useEffect, useCallback } from "react";
 
 interface ModalProps {
   children: React.ReactNode;

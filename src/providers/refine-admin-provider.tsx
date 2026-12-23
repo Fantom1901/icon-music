@@ -1,16 +1,16 @@
 // src/providers/refine-admin-provider.tsx
 "use client";
 
-import React, { Suspense } from "react";
-import { Refine } from "@refinedev/core";
-import { DevtoolsProvider } from "@providers/devtools";
-import { RefineKbar, RefineKbarProvider } from "@refinedev/kbar";
 import { useNotificationProvider } from "@refinedev/antd";
+import { Refine } from "@refinedev/core";
+import { RefineKbar, RefineKbarProvider } from "@refinedev/kbar";
 import routerProvider from "@refinedev/nextjs-router";
+import React, { Suspense } from "react";
 
-import { dataProvider } from "@providers/data-provider";
-import { ColorModeContextProvider } from "@contexts/color-mode";
 import { AntdProvider } from "@/providers/antd-provider";
+import { ColorModeContextProvider } from "@contexts/color-mode";
+import { dataProvider } from "@providers/data-provider";
+import { DevtoolsProvider } from "@providers/devtools";
 
 interface RefineAdminProviderProps {
   children: React.ReactNode;

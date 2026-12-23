@@ -1,14 +1,14 @@
 "use client";
 
+import { RefineThemes } from "@refinedev/antd";
+import { ConfigProvider, App as AntdApp, theme } from "antd";
+import Cookies from "js-cookie";
 import React, {
   type PropsWithChildren,
   createContext,
   useEffect,
   useState,
 } from "react";
-import { RefineThemes } from "@refinedev/antd";
-import { ConfigProvider, App as AntdApp, theme } from "antd";
-import Cookies from "js-cookie";
 
 type ColorMode = "light" | "dark";
 

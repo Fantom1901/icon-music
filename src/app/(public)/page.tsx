@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
-import { HeroSection } from "@/components/sections/hero";
-import { ServicesSection } from "@/components/sections/services";
 import { GallerySection } from "@/components/sections/gallery";
+import { HeroSection } from "@/components/sections/hero";
 import { PricingSection } from "@/components/sections/pricing";
+import { ServicesSection } from "@/components/sections/services";
 import { PortfolioSection } from "@/components/sections/shared";
 import { WhyUsSection } from "@/components/sections/why-us";
-import { ReviewsSection } from "@components/sections/reviews/ReviewsSection";
 import { createPageMetadata } from "@/lib/seo";
+import { ReviewsSection } from "@components/sections/reviews/ReviewsSection";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Студия звукозаписи во Владивостоке | ICON MUSIC",

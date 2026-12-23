@@ -1,9 +1,11 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
+import Image from "next/image";
+import React from "react";
+
 import { SectionHeader } from "@/components/ui/section-header";
+
 import { WhyUsCard, type WhyUsCardProps } from "./WhyUsCard";
 
 const ADVANTAGES: WhyUsCardProps[] = [

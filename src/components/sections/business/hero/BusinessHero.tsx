@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
+import dynamic from "next/dynamic";
+import React, { useState } from "react";
+
 import { SquareButton } from "@/components/ui/square-button";
-import { BusinessVideo } from "./BusinessVideo";
+
 import { BusinessClients } from "./BusinessClients";
+import { BusinessVideo } from "./BusinessVideo";
 
 const BusinessVideoModal = dynamic(
   () =>

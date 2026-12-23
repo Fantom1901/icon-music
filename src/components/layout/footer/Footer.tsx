@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
+import Link from "next/link";
+import React from "react";
 
 const NAV_LINKS = [
   { label: "Музыкальный лейбл", href: "/label" },

@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import React, { useState } from "react";
+
 import { SquareButton } from "@/components/ui/square-button";
 
 export const PitchingForm: React.FC = () => {

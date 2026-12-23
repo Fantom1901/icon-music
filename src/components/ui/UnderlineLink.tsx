@@ -1,6 +1,6 @@
-import React from 'react';
-import Link, { LinkProps } from 'next/link';
 import { motion } from 'framer-motion';
+import Link, { LinkProps } from 'next/link';
+import React from 'react';
 
 // Оборачиваем Link в motion
 const MotionLink = motion.create(Link);

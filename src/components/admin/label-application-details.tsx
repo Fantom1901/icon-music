@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { Card, Space, Tag, Typography } from "antd";
+import Link from "next/link";
+
 import type { DemoFile } from "@/types/demo";
 import type { LabelApplication } from "@/types/label";
 

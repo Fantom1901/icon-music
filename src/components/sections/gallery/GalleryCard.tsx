@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useRef } from "react";
-import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import Image from "next/image";
+import React, { useRef } from "react";
 
 interface GalleryCardProps {
   title: string;

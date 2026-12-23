@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { demoSubmissions } from "@data/admin-submissions";
+
 import { DemoSubmissionDetails } from "@components/admin/demo-submission-details";
+import { demoSubmissions } from "@data/admin-submissions";
 
 interface DemoSubmissionDetailPageProps {
   params: Promise<{ id: string }>;

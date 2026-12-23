@@ -1,9 +1,11 @@
 "use client";
 
 import { Card, Space, Table, Typography } from "antd";
-import type { ColumnsType } from "antd/es/table";
+
 import { generalSubmissions } from "@data/admin-submissions";
+
 import type { GeneralSubmission } from "@/types/submission";
+import type { ColumnsType } from "antd/es/table";
 
 const columns: ColumnsType<GeneralSubmission> = [
   { title: "Имя", dataIndex: "name", key: "name" },

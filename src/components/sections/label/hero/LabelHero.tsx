@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
+import Image from "next/image";
+import React from "react";
+
 import { SquareButton } from "@/components/ui/square-button";
 
 export const LabelHero: React.FC = () => {

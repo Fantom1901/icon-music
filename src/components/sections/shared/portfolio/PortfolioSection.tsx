@@ -1,9 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
 import { motion, type Variants } from "framer-motion";
+import React, { useState } from "react";
+
 import { SectionHeader } from "@/components/ui/section-header";
+
 import { TrackItem } from "./TrackItem";
+
 import type { Track } from "@/types/portfolio";
 
 const TRACKS_DATA: Track[] = [

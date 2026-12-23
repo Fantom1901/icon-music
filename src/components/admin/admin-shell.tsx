@@ -1,11 +1,13 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Button, Flex, Layout, Menu, Typography } from "antd";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Button, Flex, Layout, Menu, Typography } from "antd";
-import type { MenuProps } from "antd";
+
 import { logoutAdmin } from "@/app/admin/login/actions";
+
+import type { MenuProps } from "antd";
+import type { ReactNode } from "react";
 
 const { Sider, Header, Content } = Layout;
 

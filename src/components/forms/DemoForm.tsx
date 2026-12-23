@@ -1,7 +1,7 @@
 "use client";
 
+import { Upload, Music, ArrowRight } from "lucide-react";
 import React, { useState, useRef } from "react";
-import { Upload, Music, Check, ArrowRight } from "lucide-react";
 
 interface DemoFormProps {
   onSuccess?: () => void;

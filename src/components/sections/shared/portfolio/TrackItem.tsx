@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
 import { motion, type Variants } from "framer-motion";
 import { Play, Pause, ExternalLink } from "lucide-react";
+import React from "react";
+
 import type { Track } from "@/types/portfolio";
 
 interface TrackItemProps {

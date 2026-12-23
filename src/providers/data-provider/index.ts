@@ -1,7 +1,8 @@
 "use client";
 
-import type { DataProvider } from "@refinedev/core";
 import dataProviderSimpleRest from "@refinedev/simple-rest";
+
+import type { DataProvider } from "@refinedev/core";
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "https://api.fake-rest.refine.dev";

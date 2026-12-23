@@ -1,8 +1,11 @@
 "use client";
 
 import React from "react";
+
 import { SectionHeader } from "@/components/ui/section-header";
+
 import { CaseCard } from "./CaseCard";
+
 import type { BusinessCase } from "@/types/business";
 
 const CASES_DATA: BusinessCase[] = [

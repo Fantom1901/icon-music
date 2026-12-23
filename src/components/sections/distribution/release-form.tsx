@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
 import { ArrowUpRight, Upload, Plus, Trash2, AlertCircle, Check, Info } from "lucide-react";
+import React, { useState, useMemo } from "react";
+
 import { SquareButton } from "@/components/ui/square-button";
+
 import type { ReleaseType } from "@/types/distribution";
 
 export const ReleaseForm: React.FC = () => {

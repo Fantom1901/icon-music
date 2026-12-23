@@ -1,10 +1,10 @@
 "use client";
 
-import React from "react";
 import {
   DevtoolsPanel,
   DevtoolsProvider as DevtoolsProviderBase,
 } from "@refinedev/devtools";
+import React from "react";
 
 interface DevtoolsProviderProps {
   children: React.ReactNode;

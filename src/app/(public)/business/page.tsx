@@ -1,10 +1,12 @@
 import React from "react";
-import type { Metadata } from "next";
-import { BusinessHero } from "@/components/sections/business/hero";
+
 import { BusinessServices } from "@/components/sections/business/BusinessServices";
 import { BusinessCases } from "@/components/sections/business/cases";
-import { Contacts } from "@components/sections/shared/contacts";
+import { BusinessHero } from "@/components/sections/business/hero";
 import { createPageMetadata } from "@/lib/seo";
+import { Contacts } from "@components/sections/shared/contacts";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Корпоративным клиентам | ICON MUSIC",

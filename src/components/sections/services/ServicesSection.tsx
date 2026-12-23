@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { motion, type Variants } from "framer-motion";
 import {
   Mic,
@@ -10,7 +9,10 @@ import {
   MicVocal,
   Megaphone,
 } from "lucide-react";
+import React from "react";
+
 import { SectionHeader } from "@/components/ui/section-header";
+
 import { ServiceCard, type ServiceCardProps } from "./ServiceCard";
 
 const SERVICES_DATA: ServiceCardProps[] = [
