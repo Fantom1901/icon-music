@@ -1,30 +1,44 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Layout, Menu, Typography } from "antd";
+import { Button, Flex, Layout, Menu, Typography } from "antd";
 import type { MenuProps } from "antd";
+import { logoutAdmin } from "@/app/admin/login/actions";
 
 const { Sider, Header, Content } = Layout;
 
 const menuItems: MenuProps["items"] = [
   { key: "/admin", label: <Link href="/admin">Обзор</Link> },
   { key: "/admin/demos", label: <Link href="/admin/demos">Демо-заявки</Link> },
-  { key: "/admin/requests", label: <Link href="/admin/requests">Общие заявки</Link> },
+  {
+    key: "/admin/requests",
+    label: <Link href="/admin/requests">Общие заявки</Link>,
+  },
   {
     key: "/admin/label-applications",
     label: <Link href="/admin/label-applications">Заявки на лейбл</Link>,
   },
 ];
 
-export function AdminShell({ children }: { children: React.ReactNode }) {
+interface AdminShellProps {
+  children: ReactNode;
+}
+
+export function AdminShell({ children }: AdminShellProps) {
   const pathname = usePathname();
   const selectedKey =
     menuItems
       ?.map((item) => item?.key)
       .filter((key): key is string => typeof key === "string")
       .sort((a, b) => b.length - a.length)
-      .find((key) => pathname === key || pathname.startsWith(`${key}/`)) ?? "/admin";
+      .find((key) => pathname === key || pathname.startsWith(`${key}/`)) ??
+    "/admin";
+
+  const handleLogout = () => {
+    void logoutAdmin();
+  };
 
   return (
     <Layout className="admin-layout">
@@ -40,7 +54,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         />
       </Sider>
       <Layout>
-
+        <Header className="admin-header">
+          <Flex align="center" justify="space-between" style={{ width: "100%" }}>
+            <Typography.Text strong>Панель управления</Typography.Text>
+            <Button onClick={handleLogout}>Выйти</Button>
+          </Flex>
+        </Header>
         <Content className="admin-content">{children}</Content>
       </Layout>
     </Layout>
