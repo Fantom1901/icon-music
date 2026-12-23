@@ -6,6 +6,7 @@ import { Descriptions, Space, Typography } from "antd";
 
 import { FileList } from "@components/admin/file-list";
 import { SubmissionStatusSelect } from "@components/admin/submission-status-select";
+
 import type { LabelApplicationRecord } from "@/types/admin";
 
 export default function LabelApplicationShow() {

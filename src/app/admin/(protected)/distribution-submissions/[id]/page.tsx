@@ -6,6 +6,7 @@ import { Descriptions, Tag, Typography } from "antd";
 
 import { FileList } from "@components/admin/file-list";
 import { SubmissionStatusSelect } from "@components/admin/submission-status-select";
+
 import type { DistributionSubmissionRecord } from "@/types/admin";
 
 export default function DistributionSubmissionShow() {

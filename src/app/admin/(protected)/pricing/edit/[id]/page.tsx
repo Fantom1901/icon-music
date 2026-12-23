@@ -1,6 +1,6 @@
 "use client";
 
-import { Edit, SaveButton, useForm } from "@refinedev/antd";
+import { Edit, useForm } from "@refinedev/antd";
 import { Form, Input, InputNumber } from "antd";
 
 import type { CmsPricingItem } from "@/types/content";

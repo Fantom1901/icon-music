@@ -5,6 +5,7 @@ import { Table } from "antd";
 
 import { FileList } from "@components/admin/file-list";
 import { SubmissionStatusSelect } from "@components/admin/submission-status-select";
+
 import type { DemoSubmissionRecord } from "@/types/admin";
 
 export default function DemoSubmissionsList() {

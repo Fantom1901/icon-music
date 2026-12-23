@@ -1,7 +1,7 @@
 "use client";
 
-import { Select } from "antd";
 import { useUpdate } from "@refinedev/core";
+import { Select } from "antd";
 
 import { SUBMISSION_STATUSES, type SubmissionStatus } from "@/types/admin";
 
