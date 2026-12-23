@@ -2,11 +2,25 @@
 import type { Metadata } from "next";
 import { Inter, Unbounded } from "next/font/google";
 import React from "react";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ICON Music",
-  description: "ICON Music — музыкальный лейбл и дистрибуция",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "ru_RU",
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    url: "/",
+  },
 };
 
 const inter = Inter({

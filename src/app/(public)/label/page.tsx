@@ -1,13 +1,22 @@
-import {LabelHero} from "@components/sections/label/hero";
-import {HowToJoin} from "@components/sections/label/how-to-join";
-import {LabelArtists} from "@components/sections/label/artists";
+import type { Metadata } from "next";
+import { LabelHero } from "@components/sections/label/hero";
+import { HowToJoin } from "@components/sections/label/how-to-join";
+import { LabelArtists } from "@components/sections/label/artists";
+import { createPageMetadata } from "@/lib/seo";
 
-export default function LablePage() {
+export const metadata: Metadata = createPageMetadata({
+  title: "Музыкальный лейбл | ICON MUSIC",
+  description:
+    "Первый дальневосточный музыкальный лейбл: продвижение артистов, продюсирование, менеджмент и выпуск релизов.",
+  path: "/label",
+});
+
+export default function LabelPage() {
   return (
     <main className="w-full">
-      <LabelHero/>
-      <HowToJoin/>
-      <LabelArtists/>
+      <LabelHero />
+      <HowToJoin />
+      <LabelArtists />
     </main>
   );
 }

@@ -1,17 +1,29 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import { SquareButton } from "@/components/ui/square-button";
 import { BusinessVideo } from "./BusinessVideo";
 import { BusinessClients } from "./BusinessClients";
-import { BusinessVideoModal } from "./BusinessVideoModal";
+
+const BusinessVideoModal = dynamic(
+  () =>
+    import("./BusinessVideoModal").then((module) => module.BusinessVideoModal),
+  { ssr: false }
+);
 
 const VIDEO_ID = "nv3mP7MA5Z0";
 
 export const BusinessHero: React.FC = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [hasOpenedModal, setHasOpenedModal] = useState<boolean>(false);
+
+  const handleOpenModal = (): void => {
+    setHasOpenedModal(true);
+    setIsModalOpen(true);
+  };
 
   const handleScrollToContact = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -53,7 +65,7 @@ export const BusinessHero: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => setIsModalOpen(true)}
+                onClick={handleOpenModal}
                 className="lg:hidden inline-flex items-center gap-2.5 px-5 py-3 text-xs font-mono tracking-wider text-neutral-300 border border-neutral-800 hover:border-neutral-600 bg-neutral-950 transition-colors"
               >
                 <Play className="w-3.5 h-3.5 text-[#f4b339] fill-[#f4b339]" />
@@ -77,11 +89,13 @@ export const BusinessHero: React.FC = () => {
         </div>
       </div>
 
-      <BusinessVideoModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        videoId={VIDEO_ID}
-      />
+      {hasOpenedModal && (
+        <BusinessVideoModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          videoId={VIDEO_ID}
+        />
+      )}
     </section>
   );
 };

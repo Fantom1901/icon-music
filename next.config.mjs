@@ -2,6 +2,13 @@
 const nextConfig = {
   transpilePackages: ["@refinedev/antd"],
   output: "standalone",
+  compress: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+  experimental: {
+    optimizePackageImports: ["antd", "@ant-design/icons", "lucide-react"],
+  },
   async headers() {
     return [
       {

@@ -1,7 +1,16 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { DemoForm } from "@/components/forms/DemoForm";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "Отправка демо | ICON MUSIC",
+  description:
+    "Отправьте своё демо или готовый трек и получите бесплатную консультацию по исполнению, сведению и звучанию.",
+  path: "/demos",
+});
 
 export default function DemoStandalonePage() {
   return (
