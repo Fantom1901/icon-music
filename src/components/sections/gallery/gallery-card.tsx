@@ -81,7 +81,7 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({
         <span className="text-[11px] font-mono tracking-widest text-[#f4b339] uppercase mb-1">
           {category}
         </span>
-        <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+        <h3 className="font-unbounded text-lg sm:text-xl font-bold text-white tracking-tight">
           {title}
         </h3>
       </div>

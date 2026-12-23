@@ -98,7 +98,7 @@ export const PricingSection: React.FC = () => {
           className="flex flex-col sm:flex-row items-center justify-between gap-6 p-6 sm:p-8 bg-[#101010] border border-neutral-900"
         >
           <div className="flex flex-col text-center sm:text-left">
-            <h4 className="text-lg font-bold text-white tracking-tight">
+            <h4 className="font-unbounded text-lg font-bold text-white tracking-tight">
               Готов записать трек?
             </h4>
             <p className="text-sm text-neutral-400 font-light mt-1">

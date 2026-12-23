@@ -33,7 +33,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
         </div>
 
         {/* Заголовок услуги */}
-        <h3 className="text-lg sm:text-xl font-bold text-white mb-3 tracking-tight">
+        <h3 className="font-unbounded text-lg sm:text-xl font-bold text-white mb-3 tracking-tight">
           {title}
         </h3>
 

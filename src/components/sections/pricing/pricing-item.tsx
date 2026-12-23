@@ -35,7 +35,7 @@ export const PricingItem: React.FC<PricingItemProps> = ({
     >
       {/* Левая часть */}
       <div className="flex flex-col justify-center pr-4 sm:pr-6 max-w-[68%]">
-        <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug transition-colors duration-200">
+        <h3 className="font-unbounded text-base sm:text-lg font-bold text-white tracking-tight leading-snug transition-colors duration-200">
           {title}
         </h3>
         <p className="text-xs sm:text-sm text-neutral-500 font-light mt-1 leading-relaxed">

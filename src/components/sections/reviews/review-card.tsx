@@ -30,7 +30,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({ review }) => {
             </div>
 
             <div className="flex flex-col min-w-0">
-              <h3 className="text-base font-bold text-white tracking-tight truncate">
+              <h3 className="font-unbounded text-base font-bold text-white tracking-tight truncate">
                 {review.name}
               </h3>
               <p className="text-xs text-neutral-400 font-light truncate">

@@ -25,7 +25,7 @@ export const CaseCard: React.FC<CaseCardProps> = ({
 
       {/* Текстовый блок как кредитсы в релизе */}
       <div className="flex flex-col gap-1">
-        <h3 className="text-base font-semibold text-white tracking-normal">
+        <h3 className="font-unbounded text-base font-semibold text-white tracking-normal">
           {client}
         </h3>
         <p className="text-xs text-neutral-400 font-normal leading-relaxed">

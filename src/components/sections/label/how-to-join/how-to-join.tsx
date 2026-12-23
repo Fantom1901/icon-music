@@ -23,7 +23,7 @@ export const HowToJoin: React.FC = () => {
           {/* Текстовая колонка: адаптивное центрирование на мобилках/планшетах и левый край на десктопе */}
           <div className="col-span-1 lg:col-span-7 flex flex-col justify-center">
             <div className="w-full max-w-xl mx-auto lg:mx-0 text-left">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-6 text-white text-left">
+              <h2 className="font-unbounded text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-6 text-white text-left">
                 Как попасть на наш лейбл?
               </h2>
 

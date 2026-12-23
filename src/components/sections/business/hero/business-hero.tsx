@@ -48,7 +48,7 @@ export const BusinessHero: React.FC = () => {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 flex flex-col justify-center"
           >
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6">
+            <h1 className="font-unbounded text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6">
               Мы знаем, как должен звучать ваш бизнес
             </h1>
 

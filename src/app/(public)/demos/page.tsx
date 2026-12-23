@@ -25,7 +25,7 @@ export default function DemoStandalonePage() {
           <ArrowLeft className="w-3.5 h-3.5" /> На главную
         </Link>
 
-        <h1 className="text-2xl font-bold tracking-tight text-neutral-900 mb-2">
+        <h1 className="font-unbounded text-2xl font-bold tracking-tight text-neutral-900 mb-2">
           Отправка демо
         </h1>
         <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-light mb-6">

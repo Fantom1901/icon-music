@@ -38,7 +38,7 @@ export const TrackHero: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-white uppercase mb-6 sm:mb-8"
+          className="font-unbounded text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-white uppercase mb-6 sm:mb-8"
         >
           Трек под ключ
         </motion.h1>

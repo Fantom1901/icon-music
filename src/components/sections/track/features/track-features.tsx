@@ -48,7 +48,7 @@ export const TrackFeatures: React.FC = () => {
                 <span className="text-xs font-mono text-[#f4b339] tracking-wider block mb-6">
                   {feat.number}
                 </span>
-                <h3 className="text-xl font-bold tracking-tight text-white mb-3">
+                <h3 className="font-unbounded text-xl font-bold tracking-tight text-white mb-3">
                   {feat.title}
                 </h3>
                 <p className="text-sm text-neutral-400 font-light leading-relaxed">

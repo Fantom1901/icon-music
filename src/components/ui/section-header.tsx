@@ -45,7 +45,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 0.5 }}
-        className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight"
+        className="font-unbounded text-3xl sm:text-5xl font-extrabold text-white tracking-tight"
       >
         {title}
       </motion.h2>
