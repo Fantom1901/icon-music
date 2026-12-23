@@ -1,0 +1,65 @@
+import { NextResponse } from "next/server";
+
+import {
+  deleteResource,
+  getResource,
+  isResource,
+  updateResource,
+} from "@/server/mock-db";
+
+interface RouteContext {
+  params: Promise<{ resource: string; id: string }>;
+}
+
+function notFound(message: string): NextResponse {
+  return NextResponse.json(
+    { statusCode: 404, error: "Not Found", message },
+    { status: 404 }
+  );
+}
+
+export async function GET(
+  _request: Request,
+  { params }: RouteContext
+): Promise<NextResponse> {
+  const { resource, id } = await params;
+
+  if (!isResource(resource)) {
+    return notFound(`Unknown resource: ${resource}`);
+  }
+
+  const row = getResource(resource, id);
+
+  return row ? NextResponse.json(row) : notFound(`Row ${id} not found`);
+}
+
+export async function PATCH(
+  request: Request,
+  { params }: RouteContext
+): Promise<NextResponse> {
+  const { resource, id } = await params;
+
+  if (!isResource(resource)) {
+    return notFound(`Unknown resource: ${resource}`);
+  }
+
+  const body = (await request.json()) as Record<string, unknown>;
+  const row = updateResource(resource, id, body);
+
+  return row ? NextResponse.json(row) : notFound(`Row ${id} not found`);
+}
+
+export async function DELETE(
+  _request: Request,
+  { params }: RouteContext
+): Promise<NextResponse> {
+  const { resource, id } = await params;
+
+  if (!isResource(resource)) {
+    return notFound(`Unknown resource: ${resource}`);
+  }
+
+  return deleteResource(resource, id)
+    ? NextResponse.json({ id })
+    : notFound(`Row ${id} not found`);
+}
